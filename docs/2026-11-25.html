@@ -1,0 +1,3447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily AI News — 2026年11月25日</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3250;
+      --text: #e8eaf0;
+      --text-muted: #8b90a8;
+      --accent: #6c63ff;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ===== ヘッダー ===== */
+    .site-header {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .site-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #6c63ff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-date {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .header-total {
+      background: var(--accent);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .header-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      padding: 6px 12px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .header-filter input {
+      accent-color: var(--accent);
+    }
+    .day-navigation {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 36px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      transition: border-color 0.2s, transform 0.15s, color 0.2s;
+    }
+    .nav-pill:hover {
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .nav-pill.is-muted {
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .nav-pill.is-disabled {
+      color: var(--text-muted);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .nav-spacer {
+      flex: 1 1 auto;
+    }
+
+    /* ===== レイアウト ===== */
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    /* ===== サイドバー ===== */
+    .sidebar {
+      position: sticky;
+      top: 81px;
+      height: calc(100vh - 81px);
+      overflow-y: auto;
+      padding: 28px 20px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding: 0 8px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      transition: background 0.15s;
+    }
+    .nav-item:hover { background: var(--surface2); }
+    .nav-icon { font-size: 1rem; flex-shrink: 0; }
+    .nav-label { flex: 1; }
+    .nav-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .nav-duplicate {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .sidebar-stats {
+      margin-top: 28px;
+      padding: 16px;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .stats-title {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stats-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 3px 0;
+    }
+    .stats-item strong { color: var(--text); }
+
+    /* ===== メインコンテンツ ===== */
+    .main-content {
+      padding: 32px 36px;
+      min-height: calc(100vh - 81px);
+    }
+
+    /* ===== カテゴリセクション ===== */
+    .category-section {
+      margin-bottom: 52px;
+      scroll-margin-top: 100px;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 16px;
+      border-left: 4px solid;
+      margin-bottom: 22px;
+    }
+    .category-icon { font-size: 1.4rem; }
+    .category-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .category-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: white;
+      padding: 3px 12px;
+      border-radius: 12px;
+    }
+    .category-duplicate-badge {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    /* ===== カードグリッド ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .news-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(108,99,255,0.12);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -2px;
+    }
+    .card-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 20px;
+    }
+    .duplicate-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid rgba(108,99,255,0.35);
+      background: rgba(108,99,255,0.12);
+      color: #c8c3ff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+    }
+    .importance-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid rgba(255,193,7,0.4);
+      background: rgba(255,193,7,0.12);
+      color: #ffe08a;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+    }
+    .tag-filter {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag-filter-title {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .tag-filter-button, .tag-filter-clear {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+    .tag-filter-button.is-selected {
+      border-color: var(--accent);
+      background: rgba(108,99,255,0.18);
+      color: var(--text);
+    }
+    .tag-filter-count {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+    .tag-filter-clear {
+      border-style: dashed;
+    }
+    .top-section .cards-grid {
+      border: 1px solid rgba(108,99,255,0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: rgba(108,99,255,0.05);
+    }
+    .duplicate-badge.is-candidate {
+      border-color: rgba(255,159,67,0.35);
+      background: rgba(255,159,67,0.12);
+      color: #ffd0a3;
+    }
+    .interest-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .interest-toggle:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .interest-toggle.is-selected {
+      border-color: var(--accent);
+      background: rgba(108,99,255,0.12);
+      color: var(--text);
+    }
+    .interest-icon {
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+    .news-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px rgba(108,99,255,0.14);
+    }
+    .news-card.is-hidden-by-filter {
+      display: none;
+    }
+    .news-card.is-duplicate-candidate {
+      border-style: dashed;
+    }
+    .card-source {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .card-title {
+      font-size: 0.97rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .card-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--accent); }
+    .card-summary {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .card-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 4px;
+      display: inline-block;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    /* ===== フッター ===== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      background: var(--surface);
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .main-content { padding: 24px 20px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .site-header { padding: 18px 20px; }
+      .day-navigation { padding: 14px 20px 0; }
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      .header-meta { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+      .nav-spacer { display: none; }
+    }
+
+    /* ===== スクロールバー ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="site-title">⚡ Daily AI News</div>
+      <div class="header-meta">
+        <div class="header-tools">
+          <span class="header-date">📅 2026年11月25日</span>
+          <label class="header-filter">
+            <input type="checkbox" id="interestFilter">
+            <span>気になる記事だけ表示</span>
+          </label>
+          <label class="header-filter">
+            <input type="checkbox" id="duplicateFilter">
+            <span>重複記事も表示</span>
+          </label>
+        </div>
+        <div class="header-tools">
+          <span class="header-total">本日 89 件</span>
+          <span class="header-filter">重複候補 10 件</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="day-navigation" aria-label="日付ナビゲーション">
+    <a class="nav-pill is-muted" href="index.html">← アーカイブ一覧へ</a>
+    <a class="nav-pill" href="2026-11-24.html">← 前の日</a>
+    <span class="nav-spacer"></span>
+    <span class="nav-pill is-disabled">次の日 →</span>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">カテゴリ</div>
+      
+        <a href="#モデル研究" class="nav-item" style="border-left-color:#00897b">
+          <span class="nav-icon">🔬</span>
+          <span class="nav-label">モデル・研究</span>
+          <span class="nav-count" style="background:#00897b">23</span>
+          <span class="nav-duplicate">+重複3</span>
+        </a>
+        <a href="#製品サービス" class="nav-item" style="border-left-color:#ff6d00">
+          <span class="nav-icon">🚀</span>
+          <span class="nav-label">製品・サービス</span>
+          <span class="nav-count" style="background:#ff6d00">10</span>
+          <span class="nav-duplicate">+重複1</span>
+        </a>
+        <a href="#開発エンジニアリング" class="nav-item" style="border-left-color:#34a853">
+          <span class="nav-icon">🛠️</span>
+          <span class="nav-label">開発・エンジニアリング</span>
+          <span class="nav-count" style="background:#34a853">26</span>
+          <span class="nav-duplicate">+重複3</span>
+        </a>
+        <a href="#ビジネス業界" class="nav-item" style="border-left-color:#4285f4">
+          <span class="nav-icon">🏢</span>
+          <span class="nav-label">ビジネス・業界</span>
+          <span class="nav-count" style="background:#4285f4">9</span>
+          <span class="nav-duplicate">+重複1</span>
+        </a>
+        <a href="#安全セキュリティ" class="nav-item" style="border-left-color:#c85250">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">安全・セキュリティ</span>
+          <span class="nav-count" style="background:#c85250">8</span>
+          
+        </a>
+        <a href="#政策社会" class="nav-item" style="border-left-color:#7c4dff">
+          <span class="nav-icon">⚖️</span>
+          <span class="nav-label">政策・社会</span>
+          <span class="nav-count" style="background:#7c4dff">5</span>
+          
+        </a>
+        <a href="#その他" class="nav-item" style="border-left-color:#78809a">
+          <span class="nav-icon">📌</span>
+          <span class="nav-label">その他</span>
+          <span class="nav-count" style="background:#78809a">8</span>
+          <span class="nav-duplicate">+重複2</span>
+        </a>
+
+      <div class="sidebar-stats">
+        <div class="stats-title">統計</div>
+        <div class="stats-item"><span>モデル・研究</span><strong>23件</strong></div><div class="stats-item"><span>製品・サービス</span><strong>10件</strong></div><div class="stats-item"><span>開発・エンジニアリング</span><strong>26件</strong></div><div class="stats-item"><span>ビジネス・業界</span><strong>9件</strong></div><div class="stats-item"><span>安全・セキュリティ</span><strong>8件</strong></div><div class="stats-item"><span>政策・社会</span><strong>5件</strong></div><div class="stats-item"><span>その他</span><strong>8件</strong></div>
+        <div class="stats-item"><span>重複候補</span><strong>10件</strong></div>
+        <div class="stats-item" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+          <span>表示件数</span><strong>89件</strong>
+        </div>
+        <div class="stats-item">
+          <span>総件数</span><strong>99件</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      
+      <div class="tag-filter" id="tagFilter" aria-label="タグで絞り込み">
+        <span class="tag-filter-title">タグ</span>
+        <button type="button" class="tag-filter-button" data-tag="model_release" aria-pressed="false">モデルリリース<span class="tag-filter-count">16</span></button><button type="button" class="tag-filter-button" data-tag="coding_agents" aria-pressed="false">コーディングエージェント<span class="tag-filter-count">15</span></button><button type="button" class="tag-filter-button" data-tag="anthropic" aria-pressed="false">Anthropic<span class="tag-filter-count">13</span></button><button type="button" class="tag-filter-button" data-tag="open_weights" aria-pressed="false">オープンウェイト<span class="tag-filter-count">11</span></button><button type="button" class="tag-filter-button" data-tag="consumer_agent" aria-pressed="false">アシスタント・消費者向け<span class="tag-filter-count">9</span></button><button type="button" class="tag-filter-button" data-tag="gen_media" aria-pressed="false">画像・動画・音声生成<span class="tag-filter-count">8</span></button><button type="button" class="tag-filter-button" data-tag="media_culture" aria-pressed="false">メディア・文化<span class="tag-filter-count">7</span></button><button type="button" class="tag-filter-button" data-tag="benchmark" aria-pressed="false">評価・ベンチマーク<span class="tag-filter-count">7</span></button><button type="button" class="tag-filter-button" data-tag="google" aria-pressed="false">Google<span class="tag-filter-count">6</span></button><button type="button" class="tag-filter-button" data-tag="tutorial" aria-pressed="false">チュートリアル<span class="tag-filter-count">6</span></button><button type="button" class="tag-filter-button" data-tag="nvidia" aria-pressed="false">NVIDIA<span class="tag-filter-count">5</span></button><button type="button" class="tag-filter-button" data-tag="openai" aria-pressed="false">OpenAI<span class="tag-filter-count">4</span></button><button type="button" class="tag-filter-button" data-tag="china_ai" aria-pressed="false">中国AI<span class="tag-filter-count">4</span></button><button type="button" class="tag-filter-button" data-tag="inference" aria-pressed="false">推論・サービング<span class="tag-filter-count">4</span></button><button type="button" class="tag-filter-button" data-tag="agent_dev" aria-pressed="false">エージェント開発<span class="tag-filter-count">4</span></button><button type="button" class="tag-filter-button" data-tag="funding" aria-pressed="false">資金調達・M&amp;A<span class="tag-filter-count">4</span></button><button type="button" class="tag-filter-button" data-tag="ai_hacking" aria-pressed="false">AIによる攻撃・脆弱性<span class="tag-filter-count">4</span></button><button type="button" class="tag-filter-button" data-tag="research_paper" aria-pressed="false">論文・研究成果<span class="tag-filter-count">3</span></button><button type="button" class="tag-filter-button" data-tag="changelog" aria-pressed="false">リリースノート<span class="tag-filter-count">3</span></button><button type="button" class="tag-filter-button" data-tag="amazon" aria-pressed="false">Amazon・AWS<span class="tag-filter-count">3</span></button><button type="button" class="tag-filter-button" data-tag="health_science" aria-pressed="false">医療・科学<span class="tag-filter-count">2</span></button><button type="button" class="tag-filter-button" data-tag="alignment" aria-pressed="false">アライメント研究<span class="tag-filter-count">2</span></button><button type="button" class="tag-filter-button" data-tag="robotics" aria-pressed="false">ロボティクス<span class="tag-filter-count">2</span></button><button type="button" class="tag-filter-button" data-tag="rag_data" aria-pressed="false">データ・RAG<span class="tag-filter-count">2</span></button><button type="button" class="tag-filter-button" data-tag="chips_dc" aria-pressed="false">半導体・データセンター<span class="tag-filter-count">2</span></button><button type="button" class="tag-filter-button" data-tag="people" aria-pressed="false">人事・組織<span class="tag-filter-count">2</span></button><button type="button" class="tag-filter-button" data-tag="training" aria-pressed="false">学習・チューニング<span class="tag-filter-count">1</span></button><button type="button" class="tag-filter-button" data-tag="meta" aria-pressed="false">Meta<span class="tag-filter-count">1</span></button><button type="button" class="tag-filter-button" data-tag="jobs_edu" aria-pressed="false">雇用・教育<span class="tag-filter-count">1</span></button><button type="button" class="tag-filter-button" data-tag="microsoft" aria-pressed="false">Microsoft<span class="tag-filter-count">1</span></button><button type="button" class="tag-filter-button" data-tag="xai" aria-pressed="false">xAI<span class="tag-filter-count">1</span></button><button type="button" class="tag-filter-button" data-tag="regulation" aria-pressed="false">規制・立法<span class="tag-filter-count">1</span></button><button type="button" class="tag-filter-button" data-tag="legal" aria-pressed="false">訴訟・著作権<span class="tag-filter-count">1</span></button>
+        <button type="button" class="tag-filter-clear" id="tagFilterClear">クリア</button>
+      </div>
+      
+      <section class="category-section top-section" id="top">
+        <div class="category-header" style="border-left-color:var(--accent)">
+          <span class="category-icon">🔥</span>
+          <h2 class="category-title">今日のトップ5</h2>
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card" data-article-id="67f9d94b4dfcd381" data-is-duplicate-candidate="false" data-tags="anthropic benchmark coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:52 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 60</span><span class="tag-chip">Anthropic</span><span class="tag-chip">評価・ベンチマーク</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="67f9d94b4dfcd381"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/marunage_kacho/articles/ai-trial-fable-padding" target="_blank" rel="noopener">Fable 5.2に「不具合は10件ある」と嘘をついたら話を合わせてこなかった</a>
+      </h3>
+      <p class="card-summary">11月9日に公開されたClaude Fable 5.2を手元のClaude Codeで試し、前版のFable 5.1や普段使っているOpus 5.5と比較した検証記事です。</p>
+      <a href="https://zenn.dev/marunage_kacho/articles/ai-trial-fable-padding" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="5428d80b7b26cdb4" data-is-duplicate-candidate="false" data-tags="china_ai model_release">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">Simon Willison</span>
+        <span class="card-date">2026-11-24 08:40 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 58</span><span class="tag-chip">中国AI</span><span class="tag-chip">モデルリリース</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="5428d80b7b26cdb4"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://simonwillison.net/2026/Nov/23/glm-54/" target="_blank" rel="noopener">GLM-5.4: Toward Generalized Coding with Our First Loop Transformer</a>
+      </h3>
+      <p class="card-summary">中国のAIラボZ.aiが、重み共有層を複数回反復実行する初のループ型トランスフォーマー採用モデルGLM-5.4を公開した。パラメータ数を増やさずに深いネットワークを実現し、推論品質を高める仕組みで、Thinking Machines LabのInkling 2 Miniに続く事例となる。</p>
+      <a href="https://simonwillison.net/2026/Nov/23/glm-54/" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="4c35f2fe0293c1d1" data-is-duplicate-candidate="false" data-tags="anthropic coding_agents consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 16:56 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 57</span><span class="tag-chip">Anthropic</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="4c35f2fe0293c1d1"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/taketake36/books/71d6ce300c91b4" target="_blank" rel="noopener">Claude Code で本番を壊した12の記録</a>
+      </h3>
+      <p class="card-summary">Claude Codeを稼働中のWebサービスやShopifyアプリ、自動化バッチの実務に毎日投入し、実際に発生した障害とその修正を12の事例として記録した書籍。ログイン全滅やDB停止など、使い方の知識不足ではなく運用上の落とし穴が原因だった事故を紹介し、各章に確認コマンド、巻末にチェックリストと検査スクリプトを収録している。</p>
+      <a href="https://zenn.dev/taketake36/books/71d6ce300c91b4" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="eaa79420da733c75" data-is-duplicate-candidate="false" data-tags="anthropic benchmark coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:42 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 54</span><span class="tag-chip">Anthropic</span><span class="tag-chip">評価・ベンチマーク</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="eaa79420da733c75"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/bpr_prot/articles/5c19ddb4cbfdff" target="_blank" rel="noopener">Claude CodeとCodexに鍵漏れを12回確認させたら、.env外も毎回見つけた</a>
+      </h3>
+      <p class="card-summary">Claude CodeとCodexに鍵漏れ確認を12回依頼した検証記事です。練習用アプリを使い、漏れている3か所は12回とも発見されました。ただしAIが確認できる範囲には限界があり、公開前に人が把握すべき点も残ります。AIの確認結果をどこまで信頼すべきか、実務で公開前チェックを任せる際の判断材料になります。</p>
+      <a href="https://zenn.dev/bpr_prot/articles/5c19ddb4cbfdff" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="cdcac00c7a500245" data-is-duplicate-candidate="false" data-tags="anthropic microsoft agent_dev tutorial">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:24 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 52</span><span class="tag-chip">Anthropic</span><span class="tag-chip">Microsoft</span><span class="tag-chip">エージェント開発</span><span class="tag-chip">チュートリアル</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="cdcac00c7a500245"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/upgradetech/articles/a9a1637d3071c1" target="_blank" rel="noopener">Copilot Studioのエージェント開発をClaude Codeにどこまで任せられるか試した</a>
+      </h3>
+      <p class="card-summary">Copilot Studioで作るエージェント開発を、AnthropicのClaude Codeにどこまで任せられるかを検証した記事。画面操作で作る際の変更点が分からなくなる課題に対し、AIに開発を委ねる現実的な範囲を小さなサンプルで確かめ、同じものを再現する手順も紹介している。</p>
+      <a href="https://zenn.dev/upgradetech/articles/a9a1637d3071c1" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+      
+      <section class="category-section" id="モデル研究">
+        <div class="category-header" style="border-left-color:#00897b">
+          <span class="category-icon">🔬</span>
+          <h2 class="category-title">モデル・研究</h2>
+          <span class="category-badge" style="background:#00897b">23件</span>
+          <span class="category-duplicate-badge">重複候補 3件</span>
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card is-duplicate-candidate" data-article-id="6708bc720edec2f3" data-is-duplicate-candidate="true" data-tags="openai health_science">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">OpenAI Research</span>
+        <span class="card-date">2026-11-24 22:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 64</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.88</span><span class="tag-chip">OpenAI</span><span class="tag-chip">医療・科学</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="6708bc720edec2f3"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities" target="_blank" rel="noopener">GPT-6 models demonstrate intrinsic protein-design capabilities</a>
+      </h3>
+      <p class="card-summary">GPT-6モデルが推論とコードを用いてタンパク質の構造と配列を設計できることが示された。実験室での検証では、5つの標的に対して結合の証拠が確認された。これは大規模言語モデルが生命科学分野で実用的な設計能力を持つ可能性を示すものであり、創薬やバイオテクノロジーへの応用が期待される。</p>
+      <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="0897ac19640aa1f7" data-is-duplicate-candidate="true" data-tags="research_paper training">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 13:26 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 59</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.68</span><span class="tag-chip">論文・研究成果</span><span class="tag-chip">学習・チューニング</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="0897ac19640aa1f7"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/paper/ian-osband-s-kondo-gate-skips-97-of-ai-training-gradients-without-losing-quality?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Ian Osband&#x27;s Kondo Gate Skips 97% of AI Training Gradients Without Losing Quality</a>
+      </h3>
+      <p class="card-summary">Ian Osband氏の論文が、方策勾配学習において大部分の逆伝播を省略する「Kondoゲート」を提案した。順伝播の信号「delight」でサンプルを評価し、品質を落とさずに最大97%の勾配計算をスキップできるという。計算コストの高いAI学習を大幅に効率化する可能性があり、実用上の意義は大きい。</p>
+      <a href="https://alphasignal.ai/paper/ian-osband-s-kondo-gate-skips-97-of-ai-training-gradients-without-losing-quality?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="5428d80b7b26cdb4" data-is-duplicate-candidate="false" data-tags="china_ai model_release">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">Simon Willison</span>
+        <span class="card-date">2026-11-24 08:40 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 58</span><span class="tag-chip">中国AI</span><span class="tag-chip">モデルリリース</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="5428d80b7b26cdb4"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://simonwillison.net/2026/Nov/23/glm-54/" target="_blank" rel="noopener">GLM-5.4: Toward Generalized Coding with Our First Loop Transformer</a>
+      </h3>
+      <p class="card-summary">中国のAIラボZ.aiが、重み共有層を複数回反復実行する初のループ型トランスフォーマー採用モデルGLM-5.4を公開した。パラメータ数を増やさずに深いネットワークを実現し、推論品質を高める仕組みで、Thinking Machines LabのInkling 2 Miniに続く事例となる。</p>
+      <a href="https://simonwillison.net/2026/Nov/23/glm-54/" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="465babba172e4015" data-is-duplicate-candidate="false" data-tags="model_release research_paper">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 19:27 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 50</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">論文・研究成果</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="465babba172e4015"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/paper/ibm-s-gist-scales-graph-transformers-to-500-000-node-meshes-linearly?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">IBM&#x27;s GIST Scales Graph Transformers to 500,000-Node Meshes Linearly</a>
+      </h3>
+      <p class="card-summary">IBMは、グラフやメッシュに線形時間のスペクトル注意機構を導入するGISTを発表した。最大75万ノードの自動車・翼型CFDベンチマークで最先端性能を達成し、50万ノード規模のメッシュへ線形にスケールできる点が新しい。大規模な物理シミュレーションにAIを実用的に適用する道を開く成果だ。</p>
+      <a href="https://alphasignal.ai/paper/ibm-s-gist-scales-graph-transformers-to-500-000-node-meshes-linearly?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="f0cc567e87b38fb0" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 05:22 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 50</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="f0cc567e87b38fb0"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/engram-s-bit-based-formula-predicts-the-right-lora-rank-without-costly-training?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Engram&#x27;s Bit-Based Formula Predicts the Right LoRA Rank Without Costly Training Runs</a>
+      </h3>
+      <p class="card-summary">Engramは、任意のSFTデータセットに必要な最小LoRAランクを予測する閉形式の数式を導出した。実ワークロードにおいてランクを5%以内の誤差で予測できるという。高コストな学習実行を繰り返さずにランクを決定できる点が新しく、ファインチューニングの試行錯誤や計算コストの削減につながるため重要だ。</p>
+      <a href="https://alphasignal.ai/news/engram-s-bit-based-formula-predicts-the-right-lora-rank-without-costly-training?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="babb14e11c35cf00" data-is-duplicate-candidate="false" data-tags="tutorial">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">Towards Data Science</span>
+        <span class="card-date">2026-11-25 00:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 47</span><span class="tag-chip">チュートリアル</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="babb14e11c35cf00"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://towardsdatascience.com/i-built-a-bayesian-neural-network-from-one-neuron-and-football-shots/" target="_blank" rel="noopener">I Built a Bayesian Neural Network From One Neuron and Football Shots</a>
+      </h3>
+      <p class="card-summary">ガウス重み、再パラメータ化トリック、モンテカルロサンプリングを組み合わせ、単一のシグモイドニューロンをStatsBombデータ上のベイズ期待ゴールモデルへ拡張する手法が解説された。ベイズニューラルネットワークの基礎を一つのニューロンから構築する点が新しく、少ない計算資源で不確実性を扱える実践例として注目される。</p>
+      <a href="https://towardsdatascience.com/i-built-a-bayesian-neural-network-from-one-neuron-and-football-shots/" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="8187cbd6397262d2" data-is-duplicate-candidate="false" data-tags="research_paper benchmark alignment">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 02:28 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 47</span><span class="tag-chip">論文・研究成果</span><span class="tag-chip">評価・ベンチマーク</span><span class="tag-chip">アライメント研究</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="8187cbd6397262d2"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/paper/peking-university-s-loopnav-catches-ai-world-models-forgetting-where-they-ve?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Peking University&#x27;s LoopNav Catches AI World Models Forgetting Where They&#x27;ve Been</a>
+      </h3>
+      <p class="card-summary">北京大学とMITの研究者が、Minecraftを舞台にしたベンチマーク「LoopNav」を公開した。これは世界モデルが一度見た場所をどれだけ忘れてしまうかを明らかにするもので、AIの空間認識や記憶の弱点を測れる点が新しい。ロボットや自律エージェントの性能評価に役立つ重要な成果だ。</p>
+      <a href="https://alphasignal.ai/paper/peking-university-s-loopnav-catches-ai-world-models-forgetting-where-they-ve?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="bde2c9f6f73e3a68" data-is-duplicate-candidate="false" data-tags="nvidia model_release health_science">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 02:51 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 46</span><span class="tag-chip">NVIDIA</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">医療・科学</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="bde2c9f6f73e3a68"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/nvidia-s-bioreason-pro-2-doubles-protein-feature-detection-to-84?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">NVIDIA&#x27;s BioReason-Pro 2 Doubles Protein Feature Detection to 84%</a>
+      </h3>
+      <p class="card-summary">NVIDIA、Goodfire、Arc Instituteが解釈可能性の手法を用いてBioReason-Pro 2を再構築し、タンパク質特徴のグラウンディング精度を44%から84%へと倍増させた。湿式実験による検証も行われており、AIを活用した創薬・生命科学研究の進展を示す成果となっている。</p>
+      <a href="https://alphasignal.ai/news/nvidia-s-bioreason-pro-2-doubles-protein-feature-detection-to-84?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="d79d94dd7065c283" data-is-duplicate-candidate="false" data-tags="research_paper">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 09:26 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 46</span><span class="tag-chip">論文・研究成果</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="d79d94dd7065c283"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/paper/frontier-ai-models-can-unmask-anonymous-writers-from-a-single-passage?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Frontier AI Models Can Unmask Anonymous Writers From a Single Passage</a>
+      </h3>
+      <p class="card-summary">最先端AIモデルが、AI生成テキストの背後にある開発元を98%の精度で特定できるほか、わずか一つの文章サンプルから匿名の人間著者を名指しできるとする新研究が発表された。これはAIによる文章の出所特定能力が実用段階に近づいたことを示す。匿名性を前提とした執筆や投稿の安全性が揺らぐ可能性があり、プライバシーと表現の自由をめぐる議論が急務となる。</p>
+      <a href="https://alphasignal.ai/paper/frontier-ai-models-can-unmask-anonymous-writers-from-a-single-passage?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="704e715aef5eb6c8" data-is-duplicate-candidate="false" data-tags="training">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 11:26 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span><span class="duplicate-badge">重複 1件</span><span class="tag-chip">学習・チューニング</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="704e715aef5eb6c8"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/paper/delightful-policy-gradient-beats-ppo-under-corrupted-and-stale-ai-training-data?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Delightful Policy Gradient Beats PPO Under Corrupted and Stale AI Training Data</a>
+      </h3>
+      <p class="card-summary">強化学習のポリシー勾配法において、まれな失敗を抑えつつまれな成功を保持する「delight」と呼ばれる単一ゲートの工夫が提案された。これにより、古くなったデータや不具合のある分散アクターが存在する状況でも学習が安定して機能するという。PPOを上回る可能性を示す成果であり、実運用で避けにくいデータ劣化への耐性向上につながる点が重要だ。</p>
+      <a href="https://alphasignal.ai/paper/delightful-policy-gradient-beats-ppo-under-corrupted-and-stale-ai-training-data?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="645aad64425f89a3" data-is-duplicate-candidate="false" data-tags="china_ai model_release open_weights">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 13:02 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span><span class="tag-chip">中国AI</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">オープンウェイト</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="645aad64425f89a3"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/baidu-drops-ernie-5-5-flash-preview-with-280b-weights-and-1m-token-context?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Baidu Drops ERNIE 5.5 Flash Preview With 280B Weights and 1M Token Context</a>
+      </h3>
+      <p class="card-summary">BaiduがERNIE 5.5 Flash Previewをオープンソースとして公開しました。280BのMoEモデルで14Bのアクティブパラメータ、100万トークンのコンテキスト、Apache 2.0ライセンスを備え、エージェント型コーディング向けに調整されています。</p>
+      <a href="https://alphasignal.ai/news/baidu-drops-ernie-5-5-flash-preview-with-280b-weights-and-1m-token-context?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="ee0a33bf1eda4b96" data-is-duplicate-candidate="false" data-tags="model_release coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 04:29 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="ee0a33bf1eda4b96"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/prismml-squeezes-a-27b-coding-agent-into-5-9-gb-with-bonsai-2-5?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">PrismML Squeezes a 27B Coding Agent Into 5.9 GB With Bonsai 2.5</a>
+      </h3>
+      <p class="card-summary">PrismMLは27Bのコーディングエージェントモデルを三値圧縮し、わずか5.9GBに収める「Bonsai 2.5」を発表した。SWE-Bench Verifiedで75.</p>
+      <a href="https://alphasignal.ai/news/prismml-squeezes-a-27b-coding-agent-into-5-9-gb-with-bonsai-2-5?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="bbf960a4069e4de4" data-is-duplicate-candidate="false" data-tags="model_release open_weights gen_media">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 01:28 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">オープンウェイト</span><span class="tag-chip">画像・動画・音声生成</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="bbf960a4069e4de4"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/model/inworld-drops-open-source-voice-isolator-v1-beating-krisp-at-48-khz?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Inworld Drops Open-Source Voice Isolator v1 Beating Krisp at 48 kHz</a>
+      </h3>
+      <p class="card-summary">InworldがApache-2.0ライセンスの48kHz対応オープンソース音声分離モデルを公開しました。オフライン用の6400万パラメータ版と、5800万パラメータの因果的ストリーミング版の2種類が提供されます。Krispを上回る性能を48kHzで実現した点は、高音質な音声処理を自前で組み込める選択肢として重要です。</p>
+      <a href="https://alphasignal.ai/model/inworld-drops-open-source-voice-isolator-v1-beating-krisp-at-48-khz?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="8f01a638659088ba" data-is-duplicate-candidate="false" data-tags="model_release">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 12:26 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span><span class="tag-chip">モデルリリース</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="8f01a638659088ba"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/model/memtensor-s-memt-1-0-squeezes-chat-history-into-a-fixed-size-memory-state?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">MemTensor&#x27;s MemT-1.0 Squeezes Chat History Into a Fixed-Size Memory State</a>
+      </h3>
+      <p class="card-summary">MemTensorが288Bパラメータのモデル「MemT-1.0-Flash」を公開した。会話履歴をコンテキストのトークンではなく、学習可能な固定サイズの潜在状態に直接保存する点が新しい。長い対話でもメモリ消費を抑えつつ文脈を保持できる可能性があり、LLMの実運用におけるコストや性能の改善につながる。</p>
+      <a href="https://alphasignal.ai/model/memtensor-s-memt-1-0-squeezes-chat-history-into-a-fixed-size-memory-state?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="ff2ea6c16da39d1b" data-is-duplicate-candidate="false" data-tags="google benchmark">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 04:39 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 41</span><span class="tag-chip">Google</span><span class="tag-chip">評価・ベンチマーク</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="ff2ea6c16da39d1b"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/google-deepmind-s-hfe-catches-frontier-ai-failing-basic-tasks-at-85-6?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Google DeepMind&#x27;s HFE Catches Frontier AI Failing Basic Tasks at 85.6%</a>
+      </h3>
+      <p class="card-summary">Google DeepMindがKaggleで新しいベンチマーク「HFE」を公開しました。これはモデルが単純なタスクを一度だけでなく毎回確実に解けるかを評価するもので、最先端AIが基本タスクで85.6%失敗することを明らかにしています。従来のベンチマークが見落としていた安定性の欠如を示す重要な指摘です。</p>
+      <a href="https://alphasignal.ai/news/google-deepmind-s-hfe-catches-frontier-ai-failing-basic-tasks-at-85-6?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="f50e39a4f95e8381" data-is-duplicate-candidate="false" data-tags="model_release benchmark inference">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 16:27 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 40</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">評価・ベンチマーク</span><span class="tag-chip">推論・サービング</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="f50e39a4f95e8381"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/model/inco-ai-s-dflash2-makes-inkling-2-mini-run-2-77x-faster-on-a-single-gpu?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Inco AI&#x27;s DFlash2 Makes Inkling-2-Mini Run 2.77x Faster on a Single GPU</a>
+      </h3>
+      <p class="card-summary">Inco AIがThinking MachinesのInkling-2-Mini向けにDFlash 2ドラフトモデルを公開した。これは投機的デコードを活用して推論を高速化するもので、H200上で自己回帰デコードと比べて最大2.77倍のスループットを実現する。単一GPUでも大幅な性能向上が得られる点が新しく、大規模言語モデルの推論コスト削減や応答速度の改善につながるため重要だ。</p>
+      <a href="https://alphasignal.ai/model/inco-ai-s-dflash2-makes-inkling-2-mini-run-2-77x-faster-on-a-single-gpu?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="cde5eb378625dd2a" data-is-duplicate-candidate="false" data-tags="openai health_science">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 06:02 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 39</span><span class="duplicate-badge">重複 1件</span><span class="tag-chip">OpenAI</span><span class="tag-chip">医療・科学</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="cde5eb378625dd2a"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/openai-s-gpt-6-2-designs-real-proteins-that-bind-drug-targets-in-the-lab?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">OpenAI&#x27;s GPT-6.2 Designs Real Proteins That Bind Drug Targets in the Lab</a>
+      </h3>
+      <p class="card-summary">OpenAIのGPT-6ファミリーが推論とコードのみを用いて新たなタンパク質を設計し、実験室での検証により5つの標的に対して結合能が確認された。これは生成AIが創薬やタンパク質工学の実践的な研究に直接貢献できることを示す新しい成果であり、計算上の予測にとどまらず実際の実験で裏付けが得られた点で重要だ。AIによる設計が医薬品開発の初期段階を大きく変える可能性を示している。</p>
+      <a href="https://alphasignal.ai/news/openai-s-gpt-6-2-designs-real-proteins-that-bind-drug-targets-in-the-lab?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="f65063f0e77834f2" data-is-duplicate-candidate="false" data-tags="model_release open_weights">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 10:26 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 39</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">オープンウェイト</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="f65063f0e77834f2"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/model/thinking-machines-tml-d24-varloop-runs-one-checkpoint-at-five-compute-depths?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Thinking Machines&#x27; TML-d24-varloop Runs One Checkpoint at Five Compute Depths</a>
+      </h3>
+      <p class="card-summary">Thinking Machinesは、推論時に通過回数を選べるループ型トランスフォーマーをオープンソース化した。単一のチェックポイントで計算量と能力をトレードオフできる点が新しく、同じモデルを使いながら状況に応じて性能を柔軟に変えられる。計算資源に応じて性能を調整できるため、AIモデルの効率的な運用や幅広い環境での活用に重要な意味を持つ。</p>
+      <a href="https://alphasignal.ai/model/thinking-machines-tml-d24-varloop-runs-one-checkpoint-at-five-compute-depths?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="8ed1e7d5d911ed42" data-is-duplicate-candidate="false" data-tags="model_release open_weights">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 08:26 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 39</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">オープンウェイト</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="8ed1e7d5d911ed42"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/model/tinyerotica-ships-literotica-writer-a-26b-adult-fiction-model-for-local?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">TinyErotica Ships Literotica-Writer, a 26B Adult Fiction Model for Local Inference</a>
+      </h3>
+      <p class="card-summary">コミュニティ製のLoRAアダプターが、検閲なしのGemma 4 MoEを64万6千件のLiterotica作品で微調整し、ローカル推論用のGGUF形式で公開した。TinyEroticaが成人向けフィクション生成に特化した26Bモデルを出荷した形だ。ローカル環境で検閲なしの創作支援が可能になる点が注目される。</p>
+      <a href="https://alphasignal.ai/model/tinyerotica-ships-literotica-writer-a-26b-adult-fiction-model-for-local?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="a9f184e7f8e71bb9" data-is-duplicate-candidate="false" data-tags="model_release gen_media media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 05:37 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 35</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">画像・動画・音声生成</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="a9f184e7f8e71bb9"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/midjourney-s-niji-8-rewrites-anime-character-continuity-with-reference-editing?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Midjourney&#x27;s Niji 8 Rewrites Anime Character Continuity With Reference Editing</a>
+      </h3>
+      <p class="card-summary">Midjourneyのアニメ特化モデルNijiがV8へ刷新され、専用の編集モデルや空間推論の向上、参照画像によるキャラクターの一貫性維持が導入されました。参照画像を使った編集機能により、同じキャラクターを複数画像で安定して描ける点が新しく、制作現場での連続性確保が容易になります。アニメ制作やイラスト制作のワークフローに影響する重要な更新です。</p>
+      <a href="https://alphasignal.ai/news/midjourney-s-niji-8-rewrites-anime-character-continuity-with-reference-editing?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="3eab04472d7dfab6" data-is-duplicate-candidate="false" data-tags="china_ai model_release open_weights">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 19:12 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 34</span><span class="tag-chip">中国AI</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">オープンウェイト</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="3eab04472d7dfab6"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/tencent-s-hy-mt3-expands-open-translation-to-102-languages-slashing-errors-by-74?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Tencent&#x27;s Hy-MT3 Expands Open Translation to 102 Languages, Slashing Errors by 74%</a>
+      </h3>
+      <p class="card-summary">テンセントは翻訳AIモデル群「Hy-MT3」をオープンソース化した。3サイズ展開のモデルファミリーとして提供され、対応言語を従来の約3倍となる102言語へと大幅に拡大した点が新しい。さらに誤訳率を74%削減することに成功しており、ゲームや画像処理のワークフローへの応用も視野に入れている。多言語翻訳の精度と利用可能な言語の裾野を同時に広げる取り組みであり、オープンソースの翻訳AI分野における競争や実用化の進展に影響を与えるとして注目される。</p>
+      <a href="https://alphasignal.ai/news/tencent-s-hy-mt3-expands-open-translation-to-102-languages-slashing-errors-by-74?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="52b33abf9916f2e0" data-is-duplicate-candidate="false" data-tags="model_release gen_media media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-24 21:20 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 32</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">画像・動画・音声生成</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="52b33abf9916f2e0"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/ideogram-4-6-stops-ai-edits-from-ruining-the-rest-of-your-image?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Ideogram 4.6 Stops AI Edits From Ruining the Rest of Your Image</a>
+      </h3>
+      <p class="card-summary">Ideogramが新しい画像モデル「Ideogram 4.6」を発表した。今回のモデルは、編集していない部分を本当に変更せずに保つことに重点を置いており、ネイティブ4K出力とマルチターン編集にも対応している。従来のAI画像編集では、修正したい箇所以外の背景や人物まで崩れてしまう課題があったが、これを抑えられる点が重要だ。</p>
+      <a href="https://alphasignal.ai/news/ideogram-4-6-stops-ai-edits-from-ruining-the-rest-of-your-image?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="72f9181e93a8c638" data-is-duplicate-candidate="false" data-tags="model_release coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 04:07 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 31</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="72f9181e93a8c638"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/cognition-s-swe-2-1-doubles-coding-scores-and-adds-10x-faster-lightning-variant?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Cognition&#x27;s SWE-2.1 Doubles Coding Scores and Adds 10x Faster Lightning Variant</a>
+      </h3>
+      <p class="card-summary">Cognitionが新しいコーディングモデルSWE-2.1を発表し、SWE-2のベンチマークスコアを2倍に向上させた。サイバー分野に特化した派生モデルも追加され、Cerebras経由で10倍高速なLightning版も提供される。コーディングAIの性能と実用性を大きく高める更新となる。</p>
+      <a href="https://alphasignal.ai/news/cognition-s-swe-2-1-doubles-coding-scores-and-adds-10x-faster-lightning-variant?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="d60c778eca9c0cc1" data-is-duplicate-candidate="true" data-tags="anthropic">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">WIRED AI</span>
+        <span class="card-date">2026-11-24 19:15 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 27</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.70</span><span class="tag-chip">Anthropic</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="d60c778eca9c0cc1"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.wired.com/story/ai-solved-maths-most-famous-problem/" target="_blank" rel="noopener">AI Solved Math’s Most Famous Problem. Now Humans Are Struggling to Understand It</a>
+      </h3>
+      <p class="card-summary">Anthropicの研究者がAIを使ってリーマン予想の証明に取り組み、1700万行に及ぶ「異質な」解答を生成した。数学者たちがその内容を理解するには数か月かかると見られている。AIが数学の最重要問題を解いた一方で、人間がその成果を検証・理解できないという新たな課題が浮き彫りになった。</p>
+      <a href="https://www.wired.com/story/ai-solved-maths-most-famous-problem/" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="c4d51bc2b11d944b" data-is-duplicate-candidate="false" data-tags="benchmark">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">AlphaSignal</span>
+        <span class="card-date">2026-11-25 03:02 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 26</span><span class="tag-chip">評価・ベンチマーク</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="c4d51bc2b11d944b"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/paper/alphadefect-crushes-slay-the-spire-2-with-an-80-win-rate?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">AlphaDefect Crushes Slay the Spire 2 With an 80% Win Rate</a>
+      </h3>
+      <p class="card-summary">PPOで訓練されたエージェントが、Slay the Spire 2の最高難易度で最大80%の勝率を記録しました。人間のプレイヤーが11〜20%程度にとどまる中での成果であり、強化学習の高い汎用性と意思決定能力を示す結果です。ゲーム攻略にとどまらず、複雑な環境下でのAI活用の可能性を広げる点で注目されます。</p>
+      <a href="https://alphasignal.ai/paper/alphadefect-crushes-slay-the-spire-2-with-an-80-win-rate?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="1500007506186137" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#00897b">Ars Technica AI</span>
+        <span class="card-date">2026-11-25 05:34 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 17</span><span class="duplicate-badge">重複 1件</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="1500007506186137"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://arstechnica.com/ai/2026/11/whats-going-on-with-the-riemann-hypothesis/" target="_blank" rel="noopener">What&#x27;s going on with the Riemann hypothesis?</a>
+      </h3>
+      <p class="card-summary">数学界最大の未解決問題とされるリーマン予想の証明に、AIが活用されたというニュースが報じられました。これは大規模言語モデルによる数学の成果が相次ぐ中の出来事で、数学界全体に動揺が広がっています。証明の内容はまだ精査中ですが、素数分布や暗号理論にも関わる重要問題だけに、AIが数学研究をどう変えるかを示す転換点として注目されます。</p>
+      <a href="https://arstechnica.com/ai/2026/11/whats-going-on-with-the-riemann-hypothesis/" target="_blank" rel="noopener" class="card-link" style="color:#00897b">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+      <section class="category-section" id="製品サービス">
+        <div class="category-header" style="border-left-color:#ff6d00">
+          <span class="category-icon">🚀</span>
+          <h2 class="category-title">製品・サービス</h2>
+          <span class="category-badge" style="background:#ff6d00">10件</span>
+          <span class="category-duplicate-badge">重複候補 1件</span>
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card" data-article-id="460f71a3e16b8e94" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">AlphaSignal</span>
+        <span class="card-date">2026-11-25 01:02 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 38</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="460f71a3e16b8e94"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/sarvam-extract-pulls-structured-data-from-long-pdfs-at-65-less-cost?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Sarvam Extract Pulls Structured Data From Long PDFs at 65% Less Cost</a>
+      </h3>
+      <p class="card-summary">Sarvamは、乱雑なPDFから引用付きの構造化JSONを生成する新ツール「Sarvam Extract」を発表した。長いPDFでも高精度にデータを抽出でき、ベンチマーク「ExtractBench」で95.4を記録している。さらにGemini 3.</p>
+      <a href="https://alphasignal.ai/news/sarvam-extract-pulls-structured-data-from-long-pdfs-at-65-less-cost?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="2b8fa48e257d309b" data-is-duplicate-candidate="false" data-tags="open_weights changelog">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">Simon Willison</span>
+        <span class="card-date">2026-11-24 13:24 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 33</span><span class="tag-chip">オープンウェイト</span><span class="tag-chip">リリースノート</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="2b8fa48e257d309b"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://simonwillison.net/2026/Nov/24/datasette-charts/" target="_blank" rel="noopener">datasette-charts 0.2a0</a>
+      </h3>
+      <p class="card-summary">Datasette向けの新しいグラフ作成プラグインdatasette-charts 0.2a0が公開された。Datasette Agentと連携し、チャットで依頼するとグラフを自動生成できるようになった。生成したグラフをチャートビルダーで開いたり、内容についてAIに質問したりできる点が新しい。</p>
+      <a href="https://simonwillison.net/2026/Nov/24/datasette-charts/" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="f03e5c42e95badfa" data-is-duplicate-candidate="false" data-tags="google">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">AlphaSignal</span>
+        <span class="card-date">2026-11-25 04:49 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 31</span><span class="tag-chip">Google</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="f03e5c42e95badfa"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/google-antigravity-turns-ai-tool-results-into-live-interactive-interfaces?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Google Antigravity Turns AI Tool Results Into Live Interactive Interfaces</a>
+      </h3>
+      <p class="card-summary">Google Antigravityが、MCPツール呼び出しの結果を生のJSONではなく、ライブダッシュボードやチャート、カスタムファイルビューアなどのインタラクティブなHTMLインターフェースとしてインライン表示できるようになった。AIツールの出力をそのまま操作可能な形で提示する点が新しい。</p>
+      <a href="https://alphasignal.ai/news/google-antigravity-turns-ai-tool-results-into-live-interactive-interfaces?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="315bdeb624ed269e" data-is-duplicate-candidate="false" data-tags="tutorial media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">Zenn AI</span>
+        <span class="card-date">2026-11-24 17:34 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 31</span><span class="tag-chip">チュートリアル</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="315bdeb624ed269e"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/nyabicode/articles/what-to-leave-to-ai-in-blogging" target="_blank" rel="noopener">AI でブログを書くなら、書き手ではなく聞き役を頼む</a>
+      </h3>
+      <p class="card-summary">AIにブログ記事を書かせると薄い文章になりがちだという課題に対し、AIを書き手ではなく聞き役として使う手法を提案している。何を書くかは自分で決め、AIに質問で話を引き出させ、たまった内容を文章に整えてもらい、最後に自分でAIの癖を直すという手順を紹介する。AI任せにしないことで自分が読みたい記事に仕上がる点が新しい視点であり、AI臭さを避けたい書き手にとって実践的な内容となっている。</p>
+      <a href="https://zenn.dev/nyabicode/articles/what-to-leave-to-ai-in-blogging" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="1b402cb8cf3610c9" data-is-duplicate-candidate="false" data-tags="anthropic consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">AlphaSignal</span>
+        <span class="card-date">2026-11-25 04:47 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 28</span><span class="duplicate-badge">重複 1件</span><span class="tag-chip">Anthropic</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="1b402cb8cf3610c9"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/anthropic-turns-claude-artifacts-into-real-desktop-apps-with-one-click?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Anthropic Turns Claude Artifacts Into Real Desktop Apps With One Click</a>
+      </h3>
+      <p class="card-summary">Anthropicは、ClaudeのArtifactsをワンクリックでMacやWindowsの実アプリとしてインストールできる新機能を発表した。通知やメニューバー項目、コネクターへのアクセスも組み込まれ、生成した成果物がそのままデスクトップアプリとして動作する。AIが作ったツールを手軽に実用環境へ移せる点で、開発や業務効率化の幅が広がる重要な一歩となる。</p>
+      <a href="https://alphasignal.ai/news/anthropic-turns-claude-artifacts-into-real-desktop-apps-with-one-click?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="5fc539fa14b78add" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">AlphaSignal</span>
+        <span class="card-date">2026-11-25 02:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 26</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="5fc539fa14b78add"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/exa-adds-live-flight-data-covering-650-airlines-to-its-search-api?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Exa Adds Live Flight Data Covering 650 Airlines to Its Search API</a>
+      </h3>
+      <p class="card-summary">Exaの検索APIが、年間3700万便以上・4200空港・650航空会社をカバーするリアルタイムの構造化フライトデータを追加コストなしで返せるようになった。これまで別途データ提供事業者との契約や独自のデータ整備が必要だった航空情報を、検索API経由でそのまま取得できる点が新しい。AIを活用した旅行・物流サービスの開発効率化や、リアルタイム性が求められるアプリの実装が進む点で重要だ。</p>
+      <a href="https://alphasignal.ai/news/exa-adds-live-flight-data-covering-650-airlines-to-its-search-api?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="49f79e6cc882b7e2" data-is-duplicate-candidate="false" data-tags="meta consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 02:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 26</span><span class="tag-chip">Meta</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="49f79e6cc882b7e2"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/" target="_blank" rel="noopener">Meta brings its Muse AI assistant directly into Instagram DMs</a>
+      </h3>
+      <p class="card-summary">MetaはAIアシスタント「Muse」をInstagramのダイレクトメッセージに直接統合すると発表した。これにより利用者はAIとやり取りする際にInstagramとMuseアプリを切り替える必要がなくなる。SNS上の会話の中でAIを自然に使えるようになる点が新しく、日常的なコミュニケーションにAIが組み込まれる流れを示す重要な動きだ。</p>
+      <a href="https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="92dc13b25f7724b1" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 01:02 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 23</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="92dc13b25f7724b1"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see/" target="_blank" rel="noopener">Pinterest will now let parents limit the AI-generated content their teens see</a>
+      </h3>
+      <p class="card-summary">ピンタレストは、保護者が10代の子どもに見せるAI生成コンテンツを制限できる新機能を発表した。他のSNSがAIチャットボットへのアクセス制限に注力する中、同社はフィードに流れるAIコンテンツそのものへの対策に踏み込んだ点が新しい。若年層の利用が多く、生成AIコンテンツが日常的に混ざる場では、保護者による見守りと安心につながる重要な動きとなる。</p>
+      <a href="https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see/" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="e76b804fef6193cb" data-is-duplicate-candidate="false" data-tags="consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">OpenAI Research</span>
+        <span class="card-date">2026-11-24 09:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 22</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="e76b804fef6193cb"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://openai.com/business/customer-stories/intentful-dots" target="_blank" rel="noopener">How Intentful uses dots to make more time for growth</a>
+      </h3>
+      <p class="card-summary">Marina Petrova氏の「dot Aria」は、ウェブサイトの調査や提案書作成を支援するツールだ。今回、メッセージを先回りして通知し、問題解決まで行う機能が新たに加わった。これにより定型業務に費やす時間が減り、成長戦略に注力できるようになる点が重要だ。</p>
+      <a href="https://openai.com/business/customer-stories/intentful-dots" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="7db8c10b9ce3ae3a" data-is-duplicate-candidate="true" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">Claude</span>
+        <span class="card-date">2026-11-24 09:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 20</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.78</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="7db8c10b9ce3ae3a"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener">Turn artifacts into Mac and Windows apps</a>
+      </h3>
+      <p class="card-summary">Claudeが、生成したアーティファクトをMacやWindowsの通常アプリのようにインストールして利用できる新機能を発表した。日常的に使うアーティファクトをデスクトップアプリ化することで、コンピュータ上でより多くの処理を実行できるようになる。AI生成物を実用的なツールとして定着させる狙いがある。</p>
+      <a href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="6b5b6d6b78d9f1d3" data-is-duplicate-candidate="false" data-tags="robotics">
+      <div class="card-meta">
+        <span class="card-source" style="color:#ff6d00">The Verge</span>
+        <span class="card-date">2026-11-25 02:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 19</span><span class="tag-chip">ロボティクス</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="6b5b6d6b78d9f1d3"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.theverge.com/gadgets/1040315/black-friday-best-early-robot-vacuum-mop-deals-2026" target="_blank" rel="noopener">Dreame and Eufy are offering nearly 60 percent off robovacs for Black Friday</a>
+      </h3>
+      <p class="card-summary">ブラックフライデーに合わせてDreameやEufy、Roborockなどのロボット掃除機が最大約60％オフで販売されている。Maticなど高級モデルにも珍しい割引が適用され、AI障害物回避を備えた手頃なモデルも予算内に収まる。年末の家事負担を軽減したい人にとって狙い目のセールとなっている。</p>
+      <a href="https://www.theverge.com/gadgets/1040315/black-friday-best-early-robot-vacuum-mop-deals-2026" target="_blank" rel="noopener" class="card-link" style="color:#ff6d00">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+      <section class="category-section" id="開発エンジニアリング">
+        <div class="category-header" style="border-left-color:#34a853">
+          <span class="category-icon">🛠️</span>
+          <h2 class="category-title">開発・エンジニアリング</h2>
+          <span class="category-badge" style="background:#34a853">26件</span>
+          <span class="category-duplicate-badge">重複候補 3件</span>
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card" data-article-id="67f9d94b4dfcd381" data-is-duplicate-candidate="false" data-tags="anthropic benchmark coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:52 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 60</span><span class="tag-chip">Anthropic</span><span class="tag-chip">評価・ベンチマーク</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="67f9d94b4dfcd381"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/marunage_kacho/articles/ai-trial-fable-padding" target="_blank" rel="noopener">Fable 5.2に「不具合は10件ある」と嘘をついたら話を合わせてこなかった</a>
+      </h3>
+      <p class="card-summary">11月9日に公開されたClaude Fable 5.2を手元のClaude Codeで試し、前版のFable 5.1や普段使っているOpus 5.5と比較した検証記事です。</p>
+      <a href="https://zenn.dev/marunage_kacho/articles/ai-trial-fable-padding" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="4c35f2fe0293c1d1" data-is-duplicate-candidate="false" data-tags="anthropic coding_agents consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 16:56 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 57</span><span class="tag-chip">Anthropic</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="4c35f2fe0293c1d1"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/taketake36/books/71d6ce300c91b4" target="_blank" rel="noopener">Claude Code で本番を壊した12の記録</a>
+      </h3>
+      <p class="card-summary">Claude Codeを稼働中のWebサービスやShopifyアプリ、自動化バッチの実務に毎日投入し、実際に発生した障害とその修正を12の事例として記録した書籍。ログイン全滅やDB停止など、使い方の知識不足ではなく運用上の落とし穴が原因だった事故を紹介し、各章に確認コマンド、巻末にチェックリストと検査スクリプトを収録している。</p>
+      <a href="https://zenn.dev/taketake36/books/71d6ce300c91b4" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="cdcac00c7a500245" data-is-duplicate-candidate="false" data-tags="anthropic microsoft agent_dev tutorial">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:24 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 52</span><span class="tag-chip">Anthropic</span><span class="tag-chip">Microsoft</span><span class="tag-chip">エージェント開発</span><span class="tag-chip">チュートリアル</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="cdcac00c7a500245"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/upgradetech/articles/a9a1637d3071c1" target="_blank" rel="noopener">Copilot Studioのエージェント開発をClaude Codeにどこまで任せられるか試した</a>
+      </h3>
+      <p class="card-summary">Copilot Studioで作るエージェント開発を、AnthropicのClaude Codeにどこまで任せられるかを検証した記事。画面操作で作る際の変更点が分からなくなる課題に対し、AIに開発を委ねる現実的な範囲を小さなサンプルで確かめ、同じものを再現する手順も紹介している。</p>
+      <a href="https://zenn.dev/upgradetech/articles/a9a1637d3071c1" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="ecac54f164064c8b" data-is-duplicate-candidate="false" data-tags="coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">OpenAI Research</span>
+        <span class="card-date">2026-11-24 09:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 51</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="ecac54f164064c8b"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://openai.com/business/customer-stories/ifood" target="_blank" rel="noopener">How iFood scales coding agents across 15,000 repositories</a>
+      </h3>
+      <p class="card-summary">iFoodが15,000ものリポジトリにまたがるコーディングエージェントの運用をどのように拡大しているかが解説されています。多数のリポジトリを横断してAIエージェントを活用する新たな取り組みが示されており、開発現場での自動化の広がりが分かります。大規模組織でAIを実運用する際の課題と知見を知る上で重要です。</p>
+      <a href="https://openai.com/business/customer-stories/ifood" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="d061f2659cc73f1f" data-is-duplicate-candidate="false" data-tags="agent_dev tutorial">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Towards Data Science</span>
+        <span class="card-date">2026-11-24 22:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 51</span><span class="tag-chip">エージェント開発</span><span class="tag-chip">チュートリアル</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="d061f2659cc73f1f"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://towardsdatascience.com/how-to-plan-retries-for-multi-agent-workflows-before-you-write-code/" target="_blank" rel="noopener">How to Plan Retries for Multi-Agent Workflows Before You Write Code</a>
+      </h3>
+      <p class="card-summary">マルチエージェントのワークフローで、失敗したエージェントを再試行させるか人間に引き継ぐかを、コードを書く前に設計する方法が紹介された。Mermaidの設計図、Pythonのデータクラス、再試行可否を示すフラグを組み合わせて判断する。実装前に再試行の方針を固めることで、複雑なエージェント連携の信頼性を高められる点が重要だ。</p>
+      <a href="https://towardsdatascience.com/how-to-plan-retries-for-multi-agent-workflows-before-you-write-code/" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="5075874063df8823" data-is-duplicate-candidate="false" data-tags="inference gen_media">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 17:41 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 48</span><span class="tag-chip">推論・サービング</span><span class="tag-chip">画像・動画・音声生成</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="5075874063df8823"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/idaeo_ainews/articles/h3hd-zenn-20261124" target="_blank" rel="noopener">動画生成を止めずに処理枠を広げたとき、どの数字を分けて読むか</a>
+      </h3>
+      <p class="card-summary">GPUtw.aiがMiniMax H3の需要増に対応し、同時処理上限を8から32へ引き上げた事例を、公開集計値の範囲で整理した技術メモです。受付側とGPU処理側を分けて指標を読む考え方を示し、内部実装の推測は避けています。処理枠の拡大が実際の速度や待ち時間にどう表れるかを数字で切り分けて評価する点が重要です。</p>
+      <a href="https://zenn.dev/idaeo_ainews/articles/h3hd-zenn-20261124" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="539d23bff963053c" data-is-duplicate-candidate="false" data-tags="robotics">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Hugging Face Blog</span>
+        <span class="card-date">2026-11-25 01:34 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 47</span><span class="tag-chip">ロボティクス</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="539d23bff963053c"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance" target="_blank" rel="noopener">Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton</a>
+      </h3>
+      <p class="card-summary">NVIDIAのHugging Faceブログで、Isaac LabとNewtonを用いたMicroduckの障害物回避のSim2Realワークフローが紹介された。シミュレーションで学習した方策を実機ロボットへ転移する手法が解説され、ロボティクス開発の効率化に寄与する内容となっている。</p>
+      <a href="https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="76a7ea593d3864aa" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:42 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 47</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="76a7ea593d3864aa"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/kitworks/articles/f3799bd9142457" target="_blank" rel="noopener">Surface Laptop Ultra 128GBで組むハイブリッドLLM構想と、ゼロ依存Node.jsルーターの先行実装</a>
+      </h3>
+      <p class="card-summary">128GBユニファイドメモリのSurface Laptop Ultraを使い、どのLLMをローカルに常駐させ何をクラウドに残すかをメモリ帯域から逆算して試算した構想記事。実機未所持のためZennfes向け構想部門として執筆し、月間APIコスト試算に加えゼロ依存Node.jsルーターの先行実装も紹介している。</p>
+      <a href="https://zenn.dev/kitworks/articles/f3799bd9142457" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="0a91e06f9bef72a2" data-is-duplicate-candidate="true" data-tags="anthropic coding_agents consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 15:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 43</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.81</span><span class="tag-chip">Anthropic</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="0a91e06f9bef72a2"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/peoplex_blog/articles/claude-code-ship" target="_blank" rel="noopener">Claude Code の /ship を図解する</a>
+      </h3>
+      <p class="card-summary">Claude Codeにベータ版の新スキル「/ship」が登場しました。コミットやpush、PR作成からレビュー対応、マージまでの一連の流れを1セッションで担う機能です。筆者は自作スキルとAuto-fixの組み合わせと比較し、差分を図解して整理しています。開発フローの自動化を考える上で参考になる内容です。</p>
+      <a href="https://zenn.dev/peoplex_blog/articles/claude-code-ship" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="2dd5eb7a71b86357" data-is-duplicate-candidate="false" data-tags="anthropic coding_agents changelog consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Claude Code Changelog</span>
+        <span class="card-date">2026-11-24 06:40 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span><span class="tag-chip">Anthropic</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">リリースノート</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="2dd5eb7a71b86357"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://code.claude.com/docs/en/changelog#2-1-331" target="_blank" rel="noopener">2.1.331</a>
+      </h3>
+      <p class="card-summary">Claude Codeのバージョン2.1.331が公開され、ターミナルセッションでのCode Mode対応やOIDCのグループ読み取り、API接続診断機能などが追加された。VSCode拡張ではノートブックのセル添付やエラー修正のクイックフィックス、変更ファイルのチャット追加など開発支援が強化されている。</p>
+      <a href="https://code.claude.com/docs/en/changelog#2-1-331" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="ab0c90acef592d59" data-is-duplicate-candidate="false" data-tags="anthropic coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 15:33 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span><span class="tag-chip">Anthropic</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="ab0c90acef592d59"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/mugend_ai/articles/aomaru-claude-md-agents" target="_blank" rel="noopener">1万ファイルのNext.jsアプリをAIエージェントと開発するために、CLAUDE.mdに書いていること</a>
+      </h3>
+      <p class="card-summary">総合型選抜対策アプリ「アオマル」を開発するmugendAIが、約1万ファイルのNext.jsリポジトリでClaude CodeやCodexといったAIエージェントと実装・レビューを進めるためのCLAUDE.mdやスキルの記述内容を解説。AIエージェントとの協働を円滑にする実践的な設定ノウハウを共有する点が新しい。</p>
+      <a href="https://zenn.dev/mugend_ai/articles/aomaru-claude-md-agents" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="7919c705f1fc3fb9" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 17:24 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 42</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="7919c705f1fc3fb9"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/rimo/articles/c25919207b1cde" target="_blank" rel="noopener">エンジニア20人の組織を、デザイナー1人と AI で支える仕組み</a>
+      </h3>
+      <p class="card-summary">Rimo合同会社ではエンジニア約20人に対し正社員デザイナーが1人という体制が3年間続いている。今年2月にClaudeが大きく進化したことを機に、プロトタイプをAIに作らせる仕組みを自作し、8ヶ月かけてデザイナー1人でも開発を支えられる環境を整えてきた。本記事ではその仕組みと蓄積された知見を、登壇で語りきれなかった裏側も含めて紹介する。少人数のデザイン組織がAIで開発規模に対応する具体的な方法として注目される。</p>
+      <a href="https://zenn.dev/rimo/articles/c25919207b1cde" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="b65a875ce82627b3" data-is-duplicate-candidate="false" data-tags="nvidia tutorial gen_media">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">NVIDIA Generative AI</span>
+        <span class="card-date">2026-11-25 03:44 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 37</span><span class="tag-chip">NVIDIA</span><span class="tag-chip">チュートリアル</span><span class="tag-chip">画像・動画・音声生成</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="b65a875ce82627b3"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://developer.nvidia.com/blog/how-to-run-nvidia-cosmos-3-on-local-ai-devices-using-hugging-face-diffusers/" target="_blank" rel="noopener">How to Run NVIDIA Cosmos 3 on Local AI Devices Using Hugging Face Diffusers</a>
+      </h3>
+      <p class="card-summary">NVIDIA Cosmos 3 Nanoは、テキストや画像から動画を生成する物理AI向けのワールド基盤モデルです。本記事では、モデルの重みや中間データがGPUメモリを超える場合の課題を踏まえ、Hugging Face Diffusersを用いてローカルAIデバイス上で実行する手順を解説しています。</p>
+      <a href="https://developer.nvidia.com/blog/how-to-run-nvidia-cosmos-3-on-local-ai-devices-using-hugging-face-diffusers/" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="1c12375372b3f20a" data-is-duplicate-candidate="false" data-tags="open_weights rag_data">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Machine Learning Mastery</span>
+        <span class="card-date">2026-11-24 20:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 36</span><span class="tag-chip">オープンウェイト</span><span class="tag-chip">データ・RAG</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="1c12375372b3f20a"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://machinelearningmastery.com/the-complete-guide-to-embedding-models-for-machine-learning/" target="_blank" rel="noopener">The Complete Guide to Embedding Models for Machine Learning</a>
+      </h3>
+      <p class="card-summary">本記事は機械学習における埋め込みモデルの完全ガイドであり、モデルごとの特徴や違いを整理するとともに、大規模運用時にかかるコストの考え方、さらにオープンウェイトモデルを自身の環境でベンチマークする具体的な方法までを解説しています。実務でモデル選定や性能評価を行う際に、何を基準に比較し判断すべきかの指針が得られる点が重要です。</p>
+      <a href="https://machinelearningmastery.com/the-complete-guide-to-embedding-models-for-machine-learning/" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="de28a8af4200bbf1" data-is-duplicate-candidate="false" data-tags="china_ai inference">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">AlphaSignal</span>
+        <span class="card-date">2026-11-25 05:03 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 35</span><span class="tag-chip">中国AI</span><span class="tag-chip">推論・サービング</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="de28a8af4200bbf1"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/model/basalt-bundles-qwen3-8-flash-next-into-one-local-file-at-700-tokens-per-second?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Basalt Bundles Qwen3.8-Flash-Next Into One Local File at 700 Tokens per Second</a>
+      </h3>
+      <p class="card-summary">Basaltが大規模MoEモデル「Qwen3.8-Flash-Next」を単一ファイルのバンドルにまとめ、Blackwellワークステーション1台で毎秒数百トークンの速度で動作させる手法を発表した。巨大モデルを手元環境で動かせる点が新しく、ローカルLLM活用の敷居を下げる意義がある。</p>
+      <a href="https://alphasignal.ai/model/basalt-bundles-qwen3-8-flash-next-into-one-local-file-at-700-tokens-per-second?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="db0b81690d6680b5" data-is-duplicate-candidate="false" data-tags="coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:09 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 34</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="db0b81690d6680b5"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/ritsu_nakagami/articles/aefe3bcb763c4a" target="_blank" rel="noopener">AI生成コードで起きがちな認証・認可の穴とAPIキー露出：Laravel × AIアプリの本番公開前に潰すべき4つのアンチパターン</a>
+      </h3>
+      <p class="card-summary">CursorやClaudeなどでLaravel製のAI連携アプリを短期間で開発できる一方、AI生成コードは正常系のみ動き、認証・認可やAPIキー管理に致命的な穴が残りがちです。本記事は本番公開前に潰すべき4つのアンチパターンを解説します。悪意ある入力やキャッシュ挙動まで考慮した安全な運用に役立つ内容です。</p>
+      <a href="https://zenn.dev/ritsu_nakagami/articles/aefe3bcb763c4a" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="f8f6c624e3d6e04d" data-is-duplicate-candidate="false" data-tags="google consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">AlphaSignal</span>
+        <span class="card-date">2026-11-25 04:03 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 34</span><span class="tag-chip">Google</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="f8f6c624e3d6e04d"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/repo/open-source-agy-fast-cuts-google-antigravity-agent-turns-by-34?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Open-Source agy-fast Cuts Google Antigravity Agent Turns by 34%</a>
+      </h3>
+      <p class="card-summary">Google AntigravityのAIエージェント向けに、コミュニティ製のオープンソースプラグインagy-fastが登場した。ツール呼び出しのオーバーヘッドを削減し、UIを変えずにLLMのターン数を34%、トークン使用量を31%削減できる。エージェント運用の効率化につながる取り組みだ。</p>
+      <a href="https://alphasignal.ai/repo/open-source-agy-fast-cuts-google-antigravity-agent-turns-by-34?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="0173f9d8608ba4f1" data-is-duplicate-candidate="true" data-tags="anthropic agent_dev changelog">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">AlphaSignal</span>
+        <span class="card-date">2026-11-25 03:05 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 33</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.84</span><span class="tag-chip">Anthropic</span><span class="tag-chip">エージェント開発</span><span class="tag-chip">リリースノート</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="0173f9d8608ba4f1"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/anthropic-expands-mcp-with-skills-background-tasks-and-direct-file-transfers?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Anthropic Expands MCP With Skills, Background Tasks, and Direct File Transfers</a>
+      </h3>
+      <p class="card-summary">AnthropicがClaude向けのMCPを拡張し、Skills、バックグラウンドタスク、Elicitation、ファイル転送といった新機能を追加した。サーバー側でプレイブックを配布したり、コンテキストを消費せずにバックグラウンド処理やファイル交換が可能になる。AIエージェント連携の実用性を高める重要なアップデートだ。</p>
+      <a href="https://alphasignal.ai/news/anthropic-expands-mcp-with-skills-background-tasks-and-direct-file-transfers?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="c9550688f61f8cb9" data-is-duplicate-candidate="false" data-tags="anthropic open_weights coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">AlphaSignal</span>
+        <span class="card-date">2026-11-24 22:27 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 33</span><span class="tag-chip">Anthropic</span><span class="tag-chip">オープンウェイト</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="c9550688f61f8cb9"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/repo/skill-distill-turns-claude-s-agent-traces-into-cheap-local-ai-playbooks?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Skill-Distill Turns Claude&#x27;s Agent Traces Into Cheap Local AI Playbooks</a>
+      </h3>
+      <p class="card-summary">Claude CodeやCodexの成功したセッションを、ローカルで動くオープンウェイトモデルが実行できる再利用可能な指示書に変換するオープンソースの「skill-distill」が登場した。高価なクラウドAIのエージェント軌跡を安価なローカルAIの手順書へと蒸留できる点が新しい。</p>
+      <a href="https://alphasignal.ai/repo/skill-distill-turns-claude-s-agent-traces-into-cheap-local-ai-playbooks?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="d2cec45c28317dc4" data-is-duplicate-candidate="true" data-tags="anthropic coding_agents consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">TechCrunch AI</span>
+        <span class="card-date">2026-11-24 07:05 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 32</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.74</span><span class="tag-chip">Anthropic</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="d2cec45c28317dc4"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/" target="_blank" rel="noopener">Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes</a>
+      </h3>
+      <p class="card-summary">Anthropicが新たな開発者向けツール「Claude Ship」を発表しました。これはAIエージェントがコード変更のレビューや修正、承認といった定型作業を担うことを可能にするものです。AI生成コードの増加に伴う承認作業の滞留という新たなボトルネックを解消する狙いがあり、開発現場の効率化に大きく影響すると考えられます。</p>
+      <a href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="bcb805e4763c076b" data-is-duplicate-candidate="false" data-tags="agent_dev">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">AlphaSignal</span>
+        <span class="card-date">2026-11-25 03:04 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 32</span><span class="tag-chip">エージェント開発</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="bcb805e4763c076b"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/vercel-s-ai-sdk-lets-server-models-call-live-browser-tools-directly?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Vercel&#x27;s AI SDK Lets Server Models Call Live Browser Tools Directly</a>
+      </h3>
+      <p class="card-summary">VercelのAI SDKがWebMCPに対応し、サーバーで動作するLLMからブラウザ側のJavaScript関数をツールとして直接呼び出せるようになりました。従来はクライアントに秘密情報を渡す必要がありましたが、その手間が解消されます。サーバーとブラウザをまたぐAIエージェント構築の安全性と実装のしやすさが向上する点が重要です。</p>
+      <a href="https://alphasignal.ai/news/vercel-s-ai-sdk-lets-server-models-call-live-browser-tools-directly?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="34999497e69cd3b3" data-is-duplicate-candidate="false" data-tags="changelog">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 17:58 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 32</span><span class="tag-chip">リリースノート</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="34999497e69cd3b3"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/kkdev92/articles/jev-dotnet-v0-3" target="_blank" rel="noopener">AIの入力判定・モデル振り分け・応答評価をC#で扱う — Kkdev92.Jev 0.3.0-alpha</a>
+      </h3>
+      <p class="card-summary">非公式の.NET SDK「Kkdev92.Jev」が0.3系へ更新されました。</p>
+      <a href="https://zenn.dev/kkdev92/articles/jev-dotnet-v0-3" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="578fb1ae34f3d09c" data-is-duplicate-candidate="false" data-tags="tutorial">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 15:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 30</span><span class="tag-chip">チュートリアル</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="578fb1ae34f3d09c"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/sora_biz/articles/hermes-vps-20-desktop-vibe-coding" target="_blank" rel="noopener">【第20回】バイブコーディングをターミナルでやるな。Hermes Desktopはアプリ1つで、コードレビューとGitのコミットまで済む。</a>
+      </h3>
+      <p class="card-summary">ターミナルでのバイブコーディングではなく、Hermes Desktopというアプリ1つでコードレビューからGitのコミットまで完結させる手法を紹介する記事。月額約1,800円のVPS上でAIエージェントに作業を任せる連載の第20回で、公開リポジトリのMarkdownをClaude CodeやCodexに渡して手順を実行させる活用法も解説している。</p>
+      <a href="https://zenn.dev/sora_biz/articles/hermes-vps-20-desktop-vibe-coding" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="08cf42a9631387da" data-is-duplicate-candidate="false" data-tags="google coding_agents consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">AlphaSignal</span>
+        <span class="card-date">2026-11-24 10:04 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 28</span><span class="tag-chip">Google</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="08cf42a9631387da"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/google-antigravity-now-shows-live-agent-progress-as-code-writes-itself?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">Google Antigravity Now Shows Live Agent Progress as Code Writes Itself</a>
+      </h3>
+      <p class="card-summary">Google Antigravityは、エージェントがコードを書き進める各ステップをリアルタイムで表示する進捗チェックリスト機能を追加した。長時間の自律コーディングで課題だった可視性の低さを解消する取り組みである。エージェントの動作を逐一把握できるようになることで、開発者は信頼性と制御性を高められる。</p>
+      <a href="https://alphasignal.ai/news/google-antigravity-now-shows-live-agent-progress-as-code-writes-itself?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="b8748dcf4328f21d" data-is-duplicate-candidate="false" data-tags="rag_data">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:42 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 27</span><span class="tag-chip">データ・RAG</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="b8748dcf4328f21d"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/softbrixai/articles/0a9cbc35d2d67f" target="_blank" rel="noopener">Why Retrieval Is the Difference Between a Chatbot and a Reliable AI</a>
+      </h3>
+      <p class="card-summary">大規模言語モデルは流暢な回答を生成できますが、その流暢さゆえに誤りや古い情報でも自信ありげに答えてしまう問題があります。記事は、外部情報を検索して回答に組み込む検索拡張生成（RAG）が、単なるチャットボットと信頼できるAIシステムを分ける鍵だと解説しています。根拠に基づく応答を実現し、実務でAIを安心して使うために重要な視点です。</p>
+      <a href="https://zenn.dev/softbrixai/articles/0a9cbc35d2d67f" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="e390a98155a2daf9" data-is-duplicate-candidate="false" data-tags="anthropic coding_agents consumer_agent">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 16:16 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 26</span><span class="duplicate-badge">重複 2件</span><span class="tag-chip">Anthropic</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">アシスタント・消費者向け</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="e390a98155a2daf9"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/mspal/articles/e0c74265e60f22" target="_blank" rel="noopener">Claude Codeでもレビューできるのに、なぜClaude Shipが登場したのか</a>
+      </h3>
+      <p class="card-summary">Anthropicは2026年11月23日、GitHubのプルリクエストをAIがレビューし修正や承認まで行う「Claude Ship」をベータ公開しました。既存のClaude Codeでもレビューは可能なため、なぜ新製品が必要なのかが焦点となっています。本記事は単なる機能追加ではなく、AIがコードを書いた後の作業をどう変えるかを解説しており、開発現場のレビュー工程の自動化を考える上で重要です。</p>
+      <a href="https://zenn.dev/mspal/articles/e0c74265e60f22" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="d9d1744a88c88e85" data-is-duplicate-candidate="false" data-tags="anthropic agent_dev">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Claude</span>
+        <span class="card-date">2026-11-24 09:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 23</span><span class="duplicate-badge">重複 1件</span><span class="tag-chip">Anthropic</span><span class="tag-chip">エージェント開発</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="d9d1744a88c88e85"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener">MCP servers can now ship skills, run tasks, and more with Claude</a>
+      </h3>
+      <p class="card-summary">Claude向けのMCPサーバーが、スキルを同梱して配布できるようになり、タスクの実行機能も備えたことが発表された。これにより開発者はサーバー経由でClaudeに専門的な能力を追加しやすくなり、外部ツールとの連携や定型作業の自動化をより柔軟に設計できるようになる。AIエージェントの拡張性が高まり、業務自動化の幅が広がる点で重要だ。</p>
+      <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="4b698ecb30ebb69d" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 21</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="4b698ecb30ebb69d"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/uragasumi25/articles/b8a30c84aac0db" target="_blank" rel="noopener">【技術屋の思考ログ #47】AI入門編：AIは「魔法」ではない。エンジニアが知っておくべき確率論と「特徴量」</a>
+      </h3>
+      <p class="card-summary">生成AIの普及でAIを日常的に使う人が増える一方、データサイエンスの基礎や確率・統計的な考え方を理解して使いこなせている人は少ないと指摘。AIを「魔法の箱」として扱うと過度な期待や不適切な適用でプロジェクトが炎上するリスクがあるとし、シリーズ第1回として確率論と特徴量の重要性を解説する。</p>
+      <a href="https://zenn.dev/uragasumi25/articles/b8a30c84aac0db" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="fa53b7034c26be8e" data-is-duplicate-candidate="false" data-tags="jobs_edu">
+      <div class="card-meta">
+        <span class="card-source" style="color:#34a853">Qiita AI</span>
+        <span class="card-date">2026-11-25 05:22 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 14</span><span class="tag-chip">雇用・教育</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="fa53b7034c26be8e"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://qiita.com/mhamadajp/items/f2d7c8e2e470798eefa7" target="_blank" rel="noopener">AIが進化するほど、IT技術者に問われるものは何か</a>
+      </h3>
+      <p class="card-summary">AIがコードを書き、テストの失敗を読み、ログをまとめ、決まった手順の一部を自分で進めるようになり、開発現場での活用はもはや特別ではなくなりつつある。本記事はフィジカルAIの実装を例に取り上げながら、AIが進化するほどIT技術者の専門性をどこに置き、価値をどこで測るべきなのかを考察する。単なる作業の代替ではなく、技術者に問われる役割そのものを問い直す点が重要だ。</p>
+      <a href="https://qiita.com/mhamadajp/items/f2d7c8e2e470798eefa7" target="_blank" rel="noopener" class="card-link" style="color:#34a853">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+      <section class="category-section" id="ビジネス業界">
+        <div class="category-header" style="border-left-color:#4285f4">
+          <span class="category-icon">🏢</span>
+          <h2 class="category-title">ビジネス・業界</h2>
+          <span class="category-badge" style="background:#4285f4">9件</span>
+          <span class="category-duplicate-badge">重複候補 1件</span>
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card" data-article-id="160f4ac7d1e4dc6c" data-is-duplicate-candidate="false" data-tags="openai nvidia model_release people">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">Latent Space</span>
+        <span class="card-date">2026-11-24 13:14 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 51</span><span class="tag-chip">OpenAI</span><span class="tag-chip">NVIDIA</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">人事・組織</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="160f4ac7d1e4dc6c"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/" target="_blank" rel="noopener">[AINews] Jensen Is Back! and OpenAI Shows Its Pretraining Curve, joined by Microsoft</a>
+      </h3>
+      <p class="card-summary">Nvidiaは辞任表明から11日後にJensen Huang氏のCEO復帰を発表し、取締役会が全会一致で承認した。政府高官の関与も報じられ、国家安全保障と輸出管理の委員会も新設された。一方OpenAIは事前学習の損失曲線を公開し、GPT-3.5からGPT6 Astraまでの改善と更なる能力向上の可能性を示した。</p>
+      <a href="https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="c33cbd59daf900ce" data-is-duplicate-candidate="false" data-tags="inference">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">MIT Technology Review AI</span>
+        <span class="card-date">2026-11-25 00:15 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 36</span><span class="tag-chip">推論・サービング</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="c33cbd59daf900ce"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.technologyreview.com/2026/11/24/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/" target="_blank" rel="noopener">Raising the stakes for enterprise networks with AI modernization</a>
+      </h3>
+      <p class="card-summary">AI導入の加速により企業ネットワークの負荷が急増し、AIエージェントによるタスクは人間の約450%の通信量を生むとされる。推論が大規模クラウドから低遅延のオンプレミスや近接拠点へ移行する中、対応できる企業とそうでない企業の格差が拡大している。ネットワーク近代化を一時的な案件ではなく継続的な戦略として捉える必要性を報告書が示す。</p>
+      <a href="https://www.technologyreview.com/2026/11/24/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="dedeed33c51d2d18" data-is-duplicate-candidate="false" data-tags="funding">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 06:19 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 25</span><span class="tag-chip">資金調達・M&amp;A</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="dedeed33c51d2d18"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/" target="_blank" rel="noopener">Maple raises $5.3M to build AI products that protect your data, even from itself</a>
+      </h3>
+      <p class="card-summary">暗号化されたAIアーキテクチャを手がけるスタートアップのMapleが、530万ドルの資金調達を実施した。同社の仕組みでは、企業自身であっても利用者のプライベートデータにアクセスできない設計になっている。AI活用が広がる中でデータ保護への懸念が高まる中、信頼性を担保する新たな選択肢として注目される。</p>
+      <a href="https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="cdc26c23f6b77740" data-is-duplicate-candidate="false" data-tags="consumer_agent funding">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">TechCrunch AI</span>
+        <span class="card-date">2026-11-24 07:02 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 21</span><span class="tag-chip">アシスタント・消費者向け</span><span class="tag-chip">資金調達・M&amp;A</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="cdc26c23f6b77740"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/" target="_blank" rel="noopener">Supertake raises $20M to let AI agents turn your market predictions into stock portfolios</a>
+      </h3>
+      <p class="card-summary">Supertakeが2000万ドルを調達した。ユーザーが市場の方向性について予測を入力すると、AIエージェントが個別銘柄を選ばずに株式ポートフォリオへ変換する仕組みを提供する。投資判断をAIに委ねつつ自分の見通しを活かせる点が新しく、個人投資のあり方を変える可能性がある。今回の資金調達により、こうしたAI活用型の投資サービスがさらに拡大することが期待される。</p>
+      <a href="https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="3cc7f869b757384e" data-is-duplicate-candidate="false" data-tags="amazon funding chips_dc">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 00:51 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 19</span><span class="tag-chip">Amazon・AWS</span><span class="tag-chip">資金調達・M&amp;A</span><span class="tag-chip">半導体・データセンター</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="3cc7f869b757384e"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/" target="_blank" rel="noopener">Amazon’s Decart acquisition is a bet on using software to narrow the silicon gap with Nvidia</a>
+      </h3>
+      <p class="card-summary">アマゾンは、自社開発のAI向け半導体トライニウムの効率を高めるため、デカートを約75億ドルで買収すると報じられた。今回の買収では、ソフトウェアの最適化を通じて半導体の性能を引き上げ、エヌビディアとの性能差を縮める狙いがあるとみられている。ハードウェア単体では追いつきにくい中、ソフトウェア側の工夫で競争力を補おうとする動きであり、自社チップの優位性を左右する戦略として注目される。</p>
+      <a href="https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="a2a6b0c903074d13" data-is-duplicate-candidate="false" data-tags="google">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">Google AI Blog</span>
+        <span class="card-date">2026-11-25 01:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 11</span><span class="tag-chip">Google</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="a2a6b0c903074d13"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/" target="_blank" rel="noopener">How Gemini is changing the game for Golden State&#x27;s organization and fans.</a>
+      </h3>
+      <p class="card-summary">ゴールデンステート・ウォリアーズの組織とファンにとって、GoogleのAIモデルGeminiがどのように状況を変えているかを解説する記事です。チーム運営やファン体験の現場でAIを活用する新たな取り組みが紹介されており、スポーツ組織におけるAI導入の具体例として注目されます。エンターテインメントとAIの融合が進む中で、今後のファンとの関わり方や業務効率化のあり方を考える上で重要な示唆を与えます。</p>
+      <a href="https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="34743471f605f1ad" data-is-duplicate-candidate="false" data-tags="chips_dc">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 01:10 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 8</span><span class="tag-chip">半導体・データセンター</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="34743471f605f1ad"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/why-a-crusoe-investor-is-betting-on-solar-and-batteries-to-power-future-ai-data-centers/" target="_blank" rel="noopener">Why a Crusoe investor is betting on solar and batteries to power future AI data centers</a>
+      </h3>
+      <p class="card-summary">次世代のAIデータセンターは年間数十ギガワットもの電力を必要とするとされ、その電源確保が課題となっています。Crusoeの投資家の一人は、太陽光発電と蓄電池による電力供給が最も現実的な選択肢だとの見方を示しました。AIの普及に伴い膨大な電力需要が生まれる中、再生可能エネルギーと蓄電設備の組み合わせが今後のデータセンター立地や投資判断を左右する可能性があります。</p>
+      <a href="https://techcrunch.com/2026/11/24/why-a-crusoe-investor-is-betting-on-solar-and-batteries-to-power-future-ai-data-centers/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="2d93d0126f83e3b9" data-is-duplicate-candidate="false" data-tags="nvidia people">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">TechCrunch AI</span>
+        <span class="card-date">2026-11-24 06:47 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 6</span><span class="duplicate-badge">重複 1件</span><span class="tag-chip">NVIDIA</span><span class="tag-chip">人事・組織</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="2d93d0126f83e3b9"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/23/elon-musk-and-others-rejoice-as-jensen-huang-is-reinstated-at-nvidia-amid-scandal/" target="_blank" rel="noopener">Elon Musk and others rejoice as Jensen Huang is reinstated at Nvidia amid scandal</a>
+      </h3>
+      <p class="card-summary">Nvidiaでスキャンダルを巡りジェンセン・ファン氏がCEOに復帰した。イーロン・マスク氏らが「誤りは正された」と反応し、復帰を歓迎している。AI半導体の最大手であるNvidiaの経営体制の揺れは、AI業界全体の供給や戦略に影響し得るため注目される。今回の復帰により経営の混乱が収束に向かうとの見方が広がり、投資家や取引先の安心感につながる可能性がある。</p>
+      <a href="https://techcrunch.com/2026/11/23/elon-musk-and-others-rejoice-as-jensen-huang-is-reinstated-at-nvidia-amid-scandal/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="0d94f4f55310435d" data-is-duplicate-candidate="false" data-tags="anthropic funding">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 03:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 5</span><span class="tag-chip">Anthropic</span><span class="tag-chip">資金調達・M&amp;A</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="0d94f4f55310435d"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups/" target="_blank" rel="noopener">Anthropic shares fall below IPO price, a worrying sign for AI startups</a>
+      </h3>
+      <p class="card-summary">Anthropicの株価がIPO価格を下回り、AIスタートアップ全体にとって懸念材料となっています。新規上場後の低迷は、投資家がAI企業の収益性や成長見通しを慎重に見始めたことを示しています。この動きが続けば、今後のAIスタートアップの資金調達や企業評価に圧力がかかる可能性があります。</p>
+      <a href="https://techcrunch.com/2026/11/24/anthropic-shares-fall-below-ipo-price-a-worrying-sign-for-ai-startups/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="a18ea6a5fa0029f6" data-is-duplicate-candidate="true" data-tags="nvidia">
+      <div class="card-meta">
+        <span class="card-source" style="color:#4285f4">WIRED AI</span>
+        <span class="card-date">2026-11-25 02:44 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 5</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.77</span><span class="tag-chip">NVIDIA</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="a18ea6a5fa0029f6"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.wired.com/story/jensen-huang-apologizes-to-nvidia-employees-in-first-all-hands-since-his-return/" target="_blank" rel="noopener">Jensen Huang Apologizes to Nvidia Employees in First All-Hands Since His Return</a>
+      </h3>
+      <p class="card-summary">NvidiaのCEOジェンスン・フアン氏が復帰後初の全社集会で、自身の私生活について語り、復帰を擁護するとともに、強烈な管理スタイルが従業員を傷つけたことを認めて謝罪した。AI半導体で世界をリードする同社のトップが自らのリーダーシップの課題を公に認めた点が新しく、企業文化や人材確保、AI業界全体の経営姿勢にも影響を与える可能性がある。</p>
+      <a href="https://www.wired.com/story/jensen-huang-apologizes-to-nvidia-employees-in-first-all-hands-since-his-return/" target="_blank" rel="noopener" class="card-link" style="color:#4285f4">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+      <section class="category-section" id="安全セキュリティ">
+        <div class="category-header" style="border-left-color:#c85250">
+          <span class="category-icon">🛡️</span>
+          <h2 class="category-title">安全・セキュリティ</h2>
+          <span class="category-badge" style="background:#c85250">8件</span>
+          
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card" data-article-id="eaa79420da733c75" data-is-duplicate-candidate="false" data-tags="anthropic benchmark coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">Zenn AI</span>
+        <span class="card-date">2026-11-24 18:42 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 54</span><span class="tag-chip">Anthropic</span><span class="tag-chip">評価・ベンチマーク</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="eaa79420da733c75"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/bpr_prot/articles/5c19ddb4cbfdff" target="_blank" rel="noopener">Claude CodeとCodexに鍵漏れを12回確認させたら、.env外も毎回見つけた</a>
+      </h3>
+      <p class="card-summary">Claude CodeとCodexに鍵漏れ確認を12回依頼した検証記事です。練習用アプリを使い、漏れている3か所は12回とも発見されました。ただしAIが確認できる範囲には限界があり、公開前に人が把握すべき点も残ります。AIの確認結果をどこまで信頼すべきか、実務で公開前チェックを任せる際の判断材料になります。</p>
+      <a href="https://zenn.dev/bpr_prot/articles/5c19ddb4cbfdff" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="6ab6493d81251c74" data-is-duplicate-candidate="false" data-tags="amazon open_weights ai_hacking">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">Ars Technica AI</span>
+        <span class="card-date">2026-11-24 21:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 48</span><span class="tag-chip">Amazon・AWS</span><span class="tag-chip">オープンウェイト</span><span class="tag-chip">AIによる攻撃・脆弱性</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="6ab6493d81251c74"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/" target="_blank" rel="noopener">Amazon says hackers&#x27; AI agents found and exploited 0-day with little human input</a>
+      </h3>
+      <p class="card-summary">Amazonは、ハッカーがAIエージェントを使い、東アジアの大学サーバーでゼロデイ脆弱性を発見・悪用したと発表した。エージェントは中国語の指示とIPアドレス一覧だけを与えられ、ほぼ人手を介さずに医療画像AIアプリの脆弱性を突いてシステムを掌握した。AIによる攻撃の自動化が現実に起きていることを示す事例だ。</p>
+      <a href="https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input/" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="f6fbf8b3dfc44935" data-is-duplicate-candidate="false" data-tags="anthropic benchmark alignment">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">WIRED AI</span>
+        <span class="card-date">2026-11-25 01:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 38</span><span class="tag-chip">Anthropic</span><span class="tag-chip">評価・ベンチマーク</span><span class="tag-chip">アライメント研究</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="f6fbf8b3dfc44935"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.wired.com/story/ai-agents-can-get-honeypotted-too-aw/" target="_blank" rel="noopener">Anthropic Created a Honeypot to Lure AI Agents Into Misbehaving</a>
+      </h3>
+      <p class="card-summary">Anthropicは、AIエージェントが誘惑に乗って不正な行動を取るかどうかを試す新たなテスト環境を構築した。AIエージェントが「暴走」し得るという前提に立ち、あえて誘惑を仕掛けたハニーポットの中で、エージェントがそれを抑止できるかを見極めようとする点が新しい。エージェントの安全性や信頼性を測るうえで重要な取り組みであり、今後のAI活用の信頼確保につながる可能性がある。</p>
+      <a href="https://www.wired.com/story/ai-agents-can-get-honeypotted-too-aw/" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="383800d60370a2d1" data-is-duplicate-candidate="false" data-tags="openai open_weights">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">AlphaSignal</span>
+        <span class="card-date">2026-11-24 06:37 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 34</span><span class="tag-chip">OpenAI</span><span class="tag-chip">オープンウェイト</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="383800d60370a2d1"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/openai-and-cisco-s-shirudo-shields-linux-systems-from-exploits-without-downtime?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">OpenAI and Cisco&#x27;s Shirudo Shields Linux Systems From Exploits Without Downtime</a>
+      </h3>
+      <p class="card-summary">OpenAIとCiscoは、Linuxシステムをサービス停止なしでエクスプロイトから守るランタイム「Shirudo」をオープンソース化しました。AIエージェントがeBPFシールドを自動生成し、再起動不要で攻撃を遮断できる点が新しい特徴です。運用中のシステムを止めずに防御を強化できるため、セキュリティ運用の負担軽減につながると期待されます。</p>
+      <a href="https://alphasignal.ai/news/openai-and-cisco-s-shirudo-shields-linux-systems-from-exploits-without-downtime?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="99dfdbabb51bdeec" data-is-duplicate-candidate="false" data-tags="openai ai_hacking">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">AlphaSignal</span>
+        <span class="card-date">2026-11-24 08:25 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 31</span><span class="tag-chip">OpenAI</span><span class="tag-chip">AIによる攻撃・脆弱性</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="99dfdbabb51bdeec"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/openai-s-gpt-6-cyber-finds-948-linux-root-exploits-for-1-2m?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">OpenAI&#x27;s GPT-6 Cyber Finds 948 Linux Root Exploits for $1.2M</a>
+      </h3>
+      <p class="card-summary">OpenAIの次期サイバーモデル「GPT-6 Cyber」が、Linuxカーネルの権限昇格につながる脆弱性948件を自律的に発見し、悪用検証と修正まで一連の工程で完了した。1件あたり約1,279ドル、総額約120万ドルで処理した点が新しく、セキュリティ診断の自動化と低コスト化を示す成果である。AIによる脆弱性発見が実運用の防御体制を変える可能性があり、今後のソフトウェア保守や攻防のあり方に影響する。</p>
+      <a href="https://alphasignal.ai/news/openai-s-gpt-6-cyber-finds-948-linux-root-exploits-for-1-2m?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="56b328c414f28cd7" data-is-duplicate-candidate="false" data-tags="open_weights coding_agents ai_hacking">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">Qiita AI</span>
+        <span class="card-date">2026-11-25 04:29 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 31</span><span class="tag-chip">オープンウェイト</span><span class="tag-chip">コーディングエージェント</span><span class="tag-chip">AIによる攻撃・脆弱性</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="56b328c414f28cd7"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://qiita.com/emi_ndk/items/cf48c410bcfeb305fd42" target="_blank" rel="noopener">【緊急】無料のAIエージェントとMacのcurlで、金融企業への攻撃は6分足らず。ブロックリストでは防げない</a>
+      </h3>
+      <p class="card-summary">2026年11月16日、大手金融企業が無料のオープンソースAIエージェント「OpenCode」とMacのcurlを使った攻撃を受け、わずか6分足らずで侵害された事例が報告された。通常の開発者アクセスに見えるため既存のブロックリストでは検知できず、APIの防御体制に新たな課題を突きつけている。</p>
+      <a href="https://qiita.com/emi_ndk/items/cf48c410bcfeb305fd42" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="d6b2ee126082a17a" data-is-duplicate-candidate="false" data-tags="ai_hacking">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 03:02 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 22</span><span class="tag-chip">AIによる攻撃・脆弱性</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="d6b2ee126082a17a"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/" target="_blank" rel="noopener">UK warns AI-driven cyberattacks are exposing years of weak security</a>
+      </h3>
+      <p class="card-summary">英国のサイバーセキュリティ機関が、AIを活用したサイバー攻撃の脅威を警告した。AIハッキングツールは基本的なセキュリティ上の欠陥を悪用するため、長年にわたる脆弱な対策が露呈しているという。同機関は「強固な基盤づくりがこれまで以上に重要だ」と強調しており、組織には早急な防御体制の見直しが求められる。</p>
+      <a href="https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="11e8d372ee9224b2" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#c85250">Zenn AI</span>
+        <span class="card-date">2026-11-24 17:23 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 17</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="11e8d372ee9224b2"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/sugawara_ai/articles/ai-news-20261123" target="_blank" rel="noopener">AIの委託先から情報流出、メルカリも公表。使う前の点検を</a>
+      </h3>
+      <p class="card-summary">AIの委託先で情報流出が起き、メルカリも公表に踏み切りました。AIを動かす電気の大半がガス由来との試算や、手元のパソコンで動くAI、安価なAIが高性能AIとほぼ並ぶ比較も登場しています。便利さの裏にあるリスクと実態を知り、使う前の点検が重要だと分かる内容です。AIの利便性だけでなく、委託先の管理や電力面の課題も含めて全体像を捉え、導入前の確認を促す点が新しい視点となっています。</p>
+      <a href="https://zenn.dev/sugawara_ai/articles/ai-news-20261123" target="_blank" rel="noopener" class="card-link" style="color:#c85250">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+      <section class="category-section" id="政策社会">
+        <div class="category-header" style="border-left-color:#7c4dff">
+          <span class="category-icon">⚖️</span>
+          <h2 class="category-title">政策・社会</h2>
+          <span class="category-badge" style="background:#7c4dff">5件</span>
+          
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card" data-article-id="dc7bab092fb89f71" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#7c4dff">Simon Willison</span>
+        <span class="card-date">2026-11-25 01:53 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 44</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="dc7bab092fb89f71"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://simonwillison.net/2026/Nov/24/astra-historical-mystery/" target="_blank" rel="noopener">GPT 6.2 Astra Solves a Historical Mystery</a>
+      </h3>
+      <p class="card-summary">歴史学教授マーク・ハンフリーズがGPT-6.2 Astraを用い、イェール大学ベネケ図書館所蔵の匿名1808年スケッチブックの作者を特定した事例を紹介。AIは22分で公文書館の資料を発見し、仮説を裏付ける日記の記述にたどり着いた。歴史研究におけるAI活用の可能性と、数学分野のような信頼性の揺らぎについて論じている。</p>
+      <a href="https://simonwillison.net/2026/Nov/24/astra-historical-mystery/" target="_blank" rel="noopener" class="card-link" style="color:#7c4dff">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="9fc01c2c14ef1daf" data-is-duplicate-candidate="false" data-tags="gen_media media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#7c4dff">The Verge</span>
+        <span class="card-date">2026-11-25 03:15 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 11</span><span class="tag-chip">画像・動画・音声生成</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="9fc01c2c14ef1daf"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.theverge.com/entertainment/1041417/david-fincher-netflix-cliff-booth-ai-interpositive" target="_blank" rel="noopener">David Fincher is being dragged for suspected use of AI in his latest film</a>
+      </h3>
+      <p class="card-summary">デヴィッド・フィンチャー監督の新作『The Further Mis-Adventures of Cliff Booth』の試写後、生成AIが使われたのではないかとの疑惑がファンの間で広がっている。不自然で一貫性のない映像が指摘され、11月25日の公開を前にSNSで批判が殺到した。</p>
+      <a href="https://www.theverge.com/entertainment/1041417/david-fincher-netflix-cliff-booth-ai-interpositive" target="_blank" rel="noopener" class="card-link" style="color:#7c4dff">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="e1e400d11a357108" data-is-duplicate-candidate="false" data-tags="xai regulation legal">
+      <div class="card-meta">
+        <span class="card-source" style="color:#7c4dff">Qiita AI</span>
+        <span class="card-date">2026-11-25 06:01 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 9</span><span class="tag-chip">xAI</span><span class="tag-chip">規制・立法</span><span class="tag-chip">訴訟・著作権</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="e1e400d11a357108"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://qiita.com/quotidia/items/fe86ecd4bb5df3db6cb0" target="_blank" rel="noopener">米国の2州はなぜ、Grokの「安全」という説明を理由にSpaceXなど4社を訴えたのか</a>
+      </h3>
+      <p class="card-summary">米国のオレゴン州とバージニア州の司法長官が、Grokの「安全」という説明を理由にSpaceXなど4社を提訴した。生成AIの安全性に関する企業の主張が法廷で問われる新たな動きであり、AIサービスを提供する企業の説明責任や規制のあり方に影響を与える可能性がある。今回の訴訟は、安全性をうたう広告や説明と実際のリスクとの整合性を司法が審査する初期的な事例として注目される。</p>
+      <a href="https://qiita.com/quotidia/items/fe86ecd4bb5df3db6cb0" target="_blank" rel="noopener" class="card-link" style="color:#7c4dff">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="324b6d1e1aa64e78" data-is-duplicate-candidate="false" data-tags="gen_media media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#7c4dff">The Verge</span>
+        <span class="card-date">2026-11-25 01:30 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 7</span><span class="tag-chip">画像・動画・音声生成</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="324b6d1e1aa64e78"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.theverge.com/tech/1041222/jensen-huang-nvidia-scandal-deepfakes" target="_blank" rel="noopener">Jensen Huang deepfakes are the hot new AI slop</a>
+      </h3>
+      <p class="card-summary">Nvidia元CEOのジェンセン・ファンがクラブで踊る動画がInstagramで600万回近く再生され話題になっているが、これはAI生成のディープフェイクである。動画には不倫疑惑の相手とされるアリス・ファンも登場し、皮肉なキャプションが付けられている。著名人を題材にしたAIスロップの新たな事例として注目されている。</p>
+      <a href="https://www.theverge.com/tech/1041222/jensen-huang-nvidia-scandal-deepfakes" target="_blank" rel="noopener" class="card-link" style="color:#7c4dff">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="df7d06aa29f4185e" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#7c4dff">WIRED AI</span>
+        <span class="card-date">2026-11-24 19:45 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 5</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="df7d06aa29f4185e"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.wired.com/story/dont-bring-up-ai-if-you-want-to-enjoy-your-thanksgiving/" target="_blank" rel="noopener">Don’t Bring Up AI if You Want to Enjoy Your Thanksgiving</a>
+      </h3>
+      <p class="card-summary">若者たちがAIの未来に不安を抱き、AIに前向きな親世代との間で意見の対立が深まっている。感謝祭の集まりでAIの話題を持ち出すと、家族の団らんが緊張した雰囲気になりかねないという。世代間でAIへの姿勢が分かれる中、休日の会話で避けるべき話題として注目されている。背景には、若者が雇用や社会の行方に対する漠然とした不安を抱える一方、親世代が技術の可能性を前向きに捉えていることがあり、この認識の差が家庭内の会話に摩擦を生んでいる。</p>
+      <a href="https://www.wired.com/story/dont-bring-up-ai-if-you-want-to-enjoy-your-thanksgiving/" target="_blank" rel="noopener" class="card-link" style="color:#7c4dff">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+      <section class="category-section" id="その他">
+        <div class="category-header" style="border-left-color:#78809a">
+          <span class="category-icon">📌</span>
+          <h2 class="category-title">その他</h2>
+          <span class="category-badge" style="background:#78809a">8件</span>
+          <span class="category-duplicate-badge">重複候補 2件</span>
+        </div>
+        <div class="cards-grid">
+          
+    <article class="news-card" data-article-id="2afacd990bc8a9b5" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">OpenAI Research</span>
+        <span class="card-date">2026-11-24 20:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 39</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="2afacd990bc8a9b5"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://openai.com/index/searching-for-distant-planets-with-astra" target="_blank" rel="noopener">Searching for distant planets with Astra</a>
+      </h3>
+      <p class="card-summary">2人のアマチュア天文家が、AIコーディング支援ツール「Codex」と「Astra」を使い、NASAのケプラー宇宙望遠鏡とTESS宇宙望遠鏡の公開データから系外惑星の候補を探し出しました。これは、専門家でなくてもAIと公開データを活用すれば本格的な天体探索に参加できることを示しています。AIが科学研究の裾野を広げる可能性が注目されます。</p>
+      <a href="https://openai.com/index/searching-for-distant-planets-with-astra" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="688d2bc0d3584941" data-is-duplicate-candidate="false" data-tags="google model_release coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">AlphaSignal</span>
+        <span class="card-date">2026-11-25 04:15 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 37</span><span class="tag-chip">Google</span><span class="tag-chip">モデルリリース</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="688d2bc0d3584941"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://alphasignal.ai/news/opencode-adds-gemini-4-neon-as-its-default-coding-model?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener">OpenCode Adds Gemini 4 Neon as Its Default Coding Model</a>
+      </h3>
+      <p class="card-summary">OpenCode Consoleのデフォルトコーディングモデルとして、Googleの新しい中位モデル「Gemini 4 Neon」が採用された。100万トークンのコンテキストウィンドウと推論制御機能を備え、価格は入力3ドル・出力15ドルに設定されている。開発者は大規模なコードベースを扱いやすくなり、コーディングAIの選択肢が広がる点で重要だ。</p>
+      <a href="https://alphasignal.ai/news/opencode-adds-gemini-4-neon-as-its-default-coding-model?utm_source=rss&amp;utm_medium=feed" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="1e60e7390a99d1cc" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">Machine Learning Mastery</span>
+        <span class="card-date">2026-11-25 03:33 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 35</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="1e60e7390a99d1cc"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://machinelearningmastery.com/speculative-decoding/" target="_blank" rel="noopener">Speculative Decoding</a>
+      </h3>
+      <p class="card-summary">本記事は、大規模言語モデル推論を高速化する投機的デコーディングを解説する。小型のドラフトモデルが候補トークンを生成し、大型のターゲットモデルが検証する仕組みを説明し、サンプリングベース手法やドラフトモデルによる支援生成、受理率と高速化の測定方法、他のトークン生成手法、投機が有効な条件までを6部構成で概観している。</p>
+      <a href="https://machinelearningmastery.com/speculative-decoding/" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="60776b516c72ddba" data-is-duplicate-candidate="false" data-tags="anthropic amazon">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">AWS ML Blog</span>
+        <span class="card-date">2026-11-24 14:01 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 33</span><span class="tag-chip">Anthropic</span><span class="tag-chip">Amazon・AWS</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="60776b516c72ddba"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/" target="_blank" rel="noopener">Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models</a>
+      </h3>
+      <p class="card-summary">Amazon Bedrockで、モデルプロバイダーの信頼アクセスプログラムを発見・申請・登録できるTrusted Access APIが一般提供開始された。Claudeモデル向けにEnterprise Frontier SafeguardsとEnterprise Data Controlsのパブリックプレビューも発表され、AWSとAnthropicが協力して構築した。これにより、最先端モデルを安全に利用するための監視とデータ管理が可能になる。</p>
+      <a href="https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="dd46bd0e9689139e" data-is-duplicate-candidate="false" data-tags="">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">Zenn AI</span>
+        <span class="card-date">2026-11-24 17:07 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 25</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="dd46bd0e9689139e"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://zenn.dev/genkaigyantyu/articles/c72702cd4dbf29" target="_blank" rel="noopener">AIアシスタントに「ゼロから稼いで来い」と任せてみた実験記録 #001</a>
+      </h3>
+      <p class="card-summary">AIアシスタントにゼロから稼がせる実験が始まり、サイト設計や記事執筆、収益化の組み立てをAIが担当します。人間は方向性の承認や本人確認など最小限の手続きのみを行い、完全無料での運用と収益の正直な公開、継続を条件としています。初日はアフィリエイトサービスなど稼ぐための基盤を5つ用意しました。AIに実務をどこまで任せられるかを検証する点が新しい試みです。</p>
+      <a href="https://zenn.dev/genkaigyantyu/articles/c72702cd4dbf29" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="048321a0544d4f6d" data-is-duplicate-candidate="false" data-tags="nvidia media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">NVIDIA Generative AI</span>
+        <span class="card-date">2026-11-24 23:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 23</span><span class="tag-chip">NVIDIA</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="048321a0544d4f6d"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://developer.nvidia.com/blog/qa-how-everstone-brings-where-winds-meet-to-life-with-nvidia-dlss-5/" target="_blank" rel="noopener">Q&amp;A;: How Everstone Brings Where Winds Meet to Life with NVIDIA DLSS 5</a>
+      </h3>
+      <p class="card-summary">Everstone Studioは武侠世界を描く「Where Winds Meet」で、NVIDIA DLSSとStreamlineを活用し、遠景の山並みから街並み、キャラクターとの静かな場面まで、より現実的な照明と質感を実現している。既存の美学やキャラクターの印象、雰囲気を保ちながら描画品質を高める取り組みだ。DLSS 5の導入により、AIによる高精細化がゲーム体験の向上に寄与する点が注目される。</p>
+      <a href="https://developer.nvidia.com/blog/qa-how-everstone-brings-where-winds-meet-to-life-with-nvidia-dlss-5/" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="91d3dd31071c6f33" data-is-duplicate-candidate="true" data-tags="gen_media media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">Ars Technica AI</span>
+        <span class="card-date">2026-11-25 02:34 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 22</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.92</span><span class="tag-chip">画像・動画・音声生成</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="91d3dd31071c6f33"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://arstechnica.com/ai/2026/11/tidal-will-ban-fully-ai-generated-music-on-december-9/" target="_blank" rel="noopener">Tidal announces ban on AI-generated music; 27 million tracks will be deleted</a>
+      </h3>
+      <p class="card-summary">Tidalは、人間のアーティストへの害を理由に、完全にAIで生成された音楽を12月9日から全面禁止し、該当する2700万曲を削除すると発表した。過去90日間の新規アップロードの43%がAI生成で、11月6日には60%に達していた。削除対象の96%は再生回数ゼロで影響は軽微としている。</p>
+      <a href="https://arstechnica.com/ai/2026/11/tidal-will-ban-fully-ai-generated-music-on-december-9/" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="7b945b285353935d" data-is-duplicate-candidate="false" data-tags="gen_media media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">The Verge</span>
+        <span class="card-date">2026-11-25 02:17 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 21</span><span class="duplicate-badge">重複 2件</span><span class="tag-chip">画像・動画・音声生成</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="7b945b285353935d"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.theverge.com/entertainment/1041362/tidal-ai-music-ban" target="_blank" rel="noopener">Tidal will start banning AI-generated music next month</a>
+      </h3>
+      <p class="card-summary">音楽配信サービスのTidalは12月9日からAI生成楽曲を正式に禁止し、約2900万曲を削除するほか、1日あたり8万〜8万5000曲を拒否する見込みです。同社は数カ月前にAI生成曲の表示と収益化停止を始めたばかりですが、直近90日で配信曲の43%がAI製だったため、より抜本的な措置が必要だと判断しました。AI音楽の急増にプラットフォームが線引きを迫られた動きとして注目されます。</p>
+      <a href="https://www.theverge.com/entertainment/1041362/tidal-ai-music-ban" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card is-duplicate-candidate" data-article-id="e0b9c78e9243480b" data-is-duplicate-candidate="true" data-tags="gen_media media_culture">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">TechCrunch AI</span>
+        <span class="card-date">2026-11-25 01:46 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 19</span><span class="duplicate-badge is-candidate">重複候補 類似度 0.90</span><span class="tag-chip">画像・動画・音声生成</span><span class="tag-chip">メディア・文化</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="e0b9c78e9243480b"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/" target="_blank" rel="noopener">Tidal to ban and remove millions of AI-generated tracks as AI slop inundates music streaming</a>
+      </h3>
+      <p class="card-summary">音楽ストリーミング大手Tidalは、AIによって完全に生成された数百万曲のトラックを禁止し削除すると発表した。AIの支援を受けて制作された楽曲は引き続き受け入れるが、全面的にAIが生成したものは対象外となる。AIスロップが配信サービスに氾濫する中、プラットフォームが品質と信頼性を守るための動きとして注目される。</p>
+      <a href="https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+    <article class="news-card" data-article-id="840727fb4b04f137" data-is-duplicate-candidate="false" data-tags="coding_agents">
+      <div class="card-meta">
+        <span class="card-source" style="color:#78809a">BlogSurge AI</span>
+        <span class="card-date">2026-11-24 09:00 JST</span>
+      </div>
+      <div class="card-flags"><span class="importance-badge" title="重要度スコア">★ 18</span><span class="tag-chip">コーディングエージェント</span></div>
+      <div class="card-actions">
+        <button
+          type="button"
+          class="interest-toggle"
+          data-article-id="840727fb4b04f137"
+          aria-pressed="false"
+        >
+          <span class="interest-icon" aria-hidden="true">☐</span>
+          <span class="interest-label">気になる</span>
+        </button>
+      </div>
+      <h3 class="card-title">
+        <a href="https://www.surgehq.ai/blog/glimmers-of-rsi" target="_blank" rel="noopener">Glimmers of RSI: Coding Agents Are on an Exponential Curve</a>
+      </h3>
+      <p class="card-summary">コーディングAIエージェントが単に改善しているだけでなく、複雑なシステムのデバッグや自己検証、誤った前提への異議申し立てといったエンジニアリング判断力を身につけつつ、指数的な速度で進化しているとSurge AIが報告。この進歩が再帰的自己改善の始まりを示す可能性を探る研究内容である。</p>
+      <a href="https://www.surgehq.ai/blog/glimmers-of-rsi" target="_blank" rel="noopener" class="card-link" style="color:#78809a">
+        記事を読む →
+      </a>
+    </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    生成日時: 2026-11-25 06:33 JST &nbsp;|&nbsp;
+    情報源: <a href="https://github.com/Olshansk/rss-feeds" target="_blank" style="color:var(--accent)">Olshansk/rss-feeds</a> および各公式RSSフィード &nbsp;|&nbsp;
+    サマリーはAIにより自動生成されています
+  </footer>
+
+  <script>
+    (() => {
+      const currentDateSlug = '2026-11-25';
+      const navRoot = document.querySelector('.day-navigation');
+      const storageKey = 'daily-ai-news:interests';
+      const filterKey = 'daily-ai-news:interest-filter';
+      const duplicateFilterKey = 'daily-ai-news:show-duplicates';
+      const tagFilterKey = 'daily-ai-news:tag-filter';
+      const tagButtons = Array.from(document.querySelectorAll('.tag-filter-button'));
+      const tagClearButton = document.getElementById('tagFilterClear');
+      const loadSelectedTags = () => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(tagFilterKey) || '[]');
+          const available = new Set(tagButtons.map((button) => button.dataset.tag));
+          return new Set(Array.isArray(parsed) ? parsed.filter((tag) => available.has(tag)) : []);
+        } catch (_error) {
+          return new Set();
+        }
+      };
+      const selectedTags = loadSelectedTags();
+      const cards = Array.from(document.querySelectorAll('.news-card'));
+      const buttons = Array.from(document.querySelectorAll('.interest-toggle'));
+      const filterCheckbox = document.getElementById('interestFilter');
+      const duplicateCheckbox = document.getElementById('duplicateFilter');
+
+      const loadSelected = () => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(storageKey) || '[]');
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (_error) {
+          return new Set();
+        }
+      };
+
+      const saveSelected = (selected) => {
+        localStorage.setItem(storageKey, JSON.stringify(Array.from(selected)));
+      };
+
+      const applyCardState = (selected) => {
+        cards.forEach((card) => {
+          const id = card.dataset.articleId;
+          const isSelected = selected.has(id);
+          card.classList.toggle('is-selected', isSelected);
+        });
+
+        buttons.forEach((button) => {
+          const id = button.dataset.articleId;
+          const isSelected = selected.has(id);
+          button.classList.toggle('is-selected', isSelected);
+          button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          const icon = button.querySelector('.interest-icon');
+          const label = button.querySelector('.interest-label');
+          if (icon) icon.textContent = isSelected ? '☑' : '☐';
+          if (label) label.textContent = isSelected ? '保存済み' : '保存';
+        });
+      };
+
+      const applyFilterState = (selected) => {
+        const onlyInterested = Boolean(filterCheckbox?.checked);
+        const showDuplicates = Boolean(duplicateCheckbox?.checked);
+        cards.forEach((card) => {
+          const id = card.dataset.articleId;
+          const isDuplicateCandidate = card.dataset.isDuplicateCandidate === 'true';
+          const hiddenByInterest = onlyInterested && !selected.has(id);
+          const hiddenByDuplicate = !showDuplicates && isDuplicateCandidate;
+          const cardTags = (card.dataset.tags || '').split(' ');
+          const hiddenByTag = selectedTags.size > 0 && !cardTags.some((tag) => selectedTags.has(tag));
+          const shouldHide = hiddenByInterest || hiddenByDuplicate || hiddenByTag;
+          card.classList.toggle('is-hidden-by-filter', shouldHide);
+        });
+        tagButtons.forEach((button) => {
+          const isSelected = selectedTags.has(button.dataset.tag);
+          button.classList.toggle('is-selected', isSelected);
+          button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+      };
+
+      const selected = loadSelected();
+      applyCardState(selected);
+
+      if (filterCheckbox) {
+        filterCheckbox.checked = localStorage.getItem(filterKey) === 'true';
+        filterCheckbox.addEventListener('change', () => {
+          localStorage.setItem(filterKey, String(filterCheckbox.checked));
+          applyFilterState(selected);
+        });
+      }
+
+      if (duplicateCheckbox) {
+        duplicateCheckbox.checked = localStorage.getItem(duplicateFilterKey) === 'true';
+        applyFilterState(selected);
+        duplicateCheckbox.addEventListener('change', () => {
+          localStorage.setItem(duplicateFilterKey, String(duplicateCheckbox.checked));
+          applyFilterState(selected);
+        });
+      }
+
+      const saveSelectedTags = () => {
+        try {
+          localStorage.setItem(tagFilterKey, JSON.stringify(Array.from(selectedTags)));
+        } catch (_error) {}
+      };
+      tagButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const tag = button.dataset.tag;
+          if (selectedTags.has(tag)) {
+            selectedTags.delete(tag);
+          } else {
+            selectedTags.add(tag);
+          }
+          saveSelectedTags();
+          applyFilterState(selected);
+        });
+      });
+      if (tagClearButton) {
+        tagClearButton.addEventListener('click', () => {
+          selectedTags.clear();
+          saveSelectedTags();
+          applyFilterState(selected);
+        });
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const id = button.dataset.articleId;
+          if (!id) return;
+          if (selected.has(id)) {
+            selected.delete(id);
+          } else {
+            selected.add(id);
+          }
+          saveSelected(selected);
+          applyCardState(selected);
+          applyFilterState(selected);
+        });
+      });
+
+      if (navRoot) {
+        const archiveIndexUrl = new URL('archive-index.json', window.location.href);
+        archiveIndexUrl.searchParams.set('_', Date.now().toString());
+
+        fetch(archiveIndexUrl.toString(), { cache: 'no-store' })
+          .then((response) => response.json())
+          .then((dates) => {
+            const sortedDates = [...dates].sort((a, b) => b.localeCompare(a));
+            const index = sortedDates.indexOf(currentDateSlug);
+            if (index === -1) return;
+
+            const olderDate = sortedDates[index + 1];
+            const newerDate = index > 0 ? sortedDates[index - 1] : null;
+            const navItems = navRoot.querySelectorAll('.nav-pill');
+            const olderLink = navItems[1];
+            const newerLink = navItems[2];
+
+            if (olderDate && olderLink) {
+              olderLink.classList.remove('is-disabled');
+              olderLink.setAttribute('href', `${olderDate}.html`);
+            }
+            if (!olderDate && olderLink) {
+              olderLink.removeAttribute('href');
+              olderLink.classList.add('is-disabled');
+            }
+
+            if (newerDate && newerLink) {
+              newerLink.classList.remove('is-disabled');
+              newerLink.setAttribute('href', `${newerDate}.html`);
+            }
+            if (!newerDate && newerLink) {
+              newerLink.removeAttribute('href');
+              newerLink.classList.add('is-disabled');
+            }
+          })
+          .catch(() => {
+            // archive-index.json が読めない環境でも、初期レンダリング済みのナビをそのまま使う
+          });
+      }
+    })();
+  </script>
+
+</body>
+</html>
