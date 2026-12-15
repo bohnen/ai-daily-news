@@ -382,15 +382,24 @@ def generate_text(
                 # 2026-11-17: 1/122 calls). Treat it like 429/5xx: retry, and only
                 # hard-fail if it persists across all attempts.
                 if resp.status_code == 404:
-                    error = f"HTTP {resp.status_code} (transient endpoint blip; retrying)"
+                    # Do NOT parse the body here: a 404 body has no "choices", and parsing
+                    # it raised KeyError('choices') which escaped the retry loop
+                    # (2026-12-16: 2 articles failed at the same second -> publish aborted).
+                    error = f"HTTP 404 (transient endpoint blip; retrying)"
                     retry_after = resp.headers.get("Retry-After")
                 else:
                     resp.raise_for_status()
-                data = resp.json()
-                content = (data["choices"][0]["message"].get("content") or "").strip()
-                if not content:
-                    raise ValueError("empty content")
-                return content
+                    data = resp.json()
+                    choices = data.get("choices") if isinstance(data, dict) else None
+                    if not choices:
+                        # HTTP 200 with an error body / no choices: gateway-side transient
+                        # failure. Raise ValueError so it is retried like empty content.
+                        detail = data.get("error") if isinstance(data, dict) else data
+                        raise ValueError(f"no choices in response: {str(detail)[:200]}")
+                    content = (choices[0].get("message", {}).get("content") or "").strip()
+                    if not content:
+                        raise ValueError("empty content")
+                    return content
             error = f"HTTP {resp.status_code}"
             retry_after = resp.headers.get("Retry-After")
         except (requests.ConnectionError, requests.Timeout, ValueError) as e:
