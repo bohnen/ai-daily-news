@@ -421,7 +421,7 @@ def normalize_summary_text(text):
     return summary.strip()
 
 def count_summary_sentences(summary):
-    return len([s for s in re.split(r"[。.!?]+", summary) if s.strip()])
+    return len(split_summary_sentences(summary))
 
 def is_summary_primarily_japanese(summary):
     """日本語判定: かな（ひらがな/カタカナ）の有無を必須条件にする。
@@ -442,13 +442,24 @@ def is_summary_in_range(summary, min_len=140, max_len=240, min_sentences=2, max_
     sentence_count = count_summary_sentences(summary)
     return min_len <= len(summary) <= max_len and min_sentences <= sentence_count <= max_sentences
 
+# Sentence boundary: 。！？!? always end a sentence; a half-width "." only when it is NOT
+# followed by an ASCII letter/digit. Splitting on every "." cut "Claude Opus 5.6" into
+# "Opus 5." + "6…", and the 4-sentence cap then published summaries ending in "Opus 5."
+# (found 2026-12-22). Version numbers, decimals and names like Node.js stay intact.
+SENTENCE_BOUNDARY = re.compile(r"(?<=[。！？!?])\s*|(?<=\.)(?![A-Za-z0-9])\s*")
+
+
+def split_summary_sentences(summary):
+    return [s.strip() for s in SENTENCE_BOUNDARY.split(summary) if s.strip()]
+
+
 def finalize_summary_text(summary, min_len=140, max_len=240, max_sentences=4):
     summary = normalize_summary_text(summary)
-    sentences = [s.strip() for s in re.split(r"(?<=[。.!?])\s*", summary) if s.strip()]
+    sentences = split_summary_sentences(summary)
 
     if len(sentences) > max_sentences:
         summary = "".join(sentences[:max_sentences]).strip()
-        sentences = [s.strip() for s in re.split(r"(?<=[。.!?])\s*", summary) if s.strip()]
+        sentences = split_summary_sentences(summary)
 
     if len(summary) <= max_len:
         return summary

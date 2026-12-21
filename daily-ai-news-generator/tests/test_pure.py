@@ -74,3 +74,24 @@ def test_duplicate_pair_rules():
     assert dedup.is_duplicate_pair(0.6, threshold, True)        # 閾値未満でも TypeSafe が同一と判定
     assert dedup.is_duplicate_pair(0.7, threshold, None)        # 判定なしは従来の閾値
     assert not dedup.is_duplicate_pair(0.6, threshold, None)
+
+
+def test_split_sentences_keeps_version_numbers_and_names():
+    s = "Claude Opus 5.6が公開された。Node.jsとv1.17.2にも対応した。価格は1.5倍。"
+    assert fetch_daily.split_summary_sentences(s) == [
+        "Claude Opus 5.6が公開された。",
+        "Node.jsとv1.17.2にも対応した。",
+        "価格は1.5倍。",
+    ]
+    assert fetch_daily.count_summary_sentences(s) == 3
+    # an English period followed by a space / end still ends a sentence
+    assert fetch_daily.count_summary_sentences("It shipped. Then it grew.") == 2
+
+
+def test_finalize_does_not_cut_inside_version_number():
+    # 2026-12-22 regression: 4-sentence cap used to end the summary at "Opus 5."
+    s = ("AWSはBedrockでClaude Opus 5.6とClaude Sonnet 5.6を発表した。"
+         "Opus 5.6は長時間のエージェント作業に強い。Sonnet 5.6は低価格だ。"
+         "東京リージョンでも使える。")
+    out = fetch_daily.finalize_summary_text(s)
+    assert "Opus 5.6" in out and not out.endswith("5.")
